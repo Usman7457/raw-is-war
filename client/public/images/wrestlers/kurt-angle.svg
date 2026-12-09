@@ -1,0 +1,45 @@
+<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="halftone-ANGLE" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.06"/>
+    </pattern>
+    
+      <radialGradient id="bg-ANGLE" cx="50%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.7"/>
+        <stop offset="55%" stop-color="#0D1120"/>
+        <stop offset="100%" stop-color="#06060A"/>
+      </radialGradient>
+    
+  </defs>
+  
+      <rect width="440" height="440" fill="url(#bg-ANGLE)"/>
+      <polygon points="220,10 15,440 120,440" fill="#EF4444" opacity="0.16"/>
+      <polygon points="220,10 320,440 425,440" fill="#EF4444" opacity="0.16"/>
+      <polygon points="220,10 155,440 285,440" fill="#FDE68A" opacity="0.09"/>
+    
+  <rect width="440" height="440" fill="url(#halftone-ANGLE)"/>
+  <!-- Arena Ring Ropes -->
+  <line x1="0" y1="322" x2="440" y2="322" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  <line x1="0" y1="348" x2="440" y2="348" stroke="#E4E4E7" stroke-width="3" opacity="0.28"/>
+  <line x1="0" y1="374" x2="440" y2="374" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  
+      <!-- Patriotic Singlet & Muscular Frame -->
+      <path d="M54 440 L84 276 Q116 238 176 232 L264 232 Q324 238 356 276 L386 440 Z" fill="#E6AD84" stroke="#050507" stroke-width="5.5"/>
+      <path d="M132 238 L174 232 L180 302 L260 302 L266 232 L308 238 L318 440 L122 440 Z" fill="#1D4ED8" stroke="#050507" stroke-width="5"/>
+      <polygon points="180,310 260,310 250,440 190,440" fill="#DC2626" stroke="#FFFFFF" stroke-width="4"/>
+      <!-- Neck -->
+      <rect x="184" y="186" width="72" height="54" rx="14" fill="#D69469" stroke="#050507" stroke-width="4.5"/>
+      <!-- Two Gold Olympic Medals + Ribbons -->
+      <path d="M180 232 L205 335 L224 232 M258 232 L235 335 L216 232" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="204" cy="346" r="22" fill="#FACC15" stroke="#050507" stroke-width="4"/>
+      <circle cx="236" cy="346" r="22" fill="#FDE047" stroke="#050507" stroke-width="4"/>
+      <!-- Bald Athletic Head -->
+      <path d="M164 134 Q164 78 220 78 Q276 78 276 134 L270 186 Q252 218 220 218 Q188 218 170 186 Z" fill="#EBB48E" stroke="#050507" stroke-width="5.5"/>
+      <path d="M182 130 L212 136 M258 130 L228 136" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="196" cy="146" r="5" fill="#050507"/><circle cx="244" cy="146" r="5" fill="#050507"/>
+      <path d="M196 184 Q220 202 244 184" stroke="#050507" stroke-width="4.5" fill="#FFF"/>
+    
+  <!-- Comic Ink Frame -->
+  <rect x="4" y="4" width="432" height="432" rx="14" stroke="#09090D" stroke-width="8"/>
+  <rect x="6" y="6" width="428" height="428" rx="12" stroke="#F59E0B" stroke-width="1.5" opacity="0.4"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="halftone-BRET" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.06"/>
+    </pattern>
+    
+      <radialGradient id="bg-BRET" cx="50%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#E11D48" stop-opacity="0.7"/>
+        <stop offset="55%" stop-color="#140B12"/>
+        <stop offset="100%" stop-color="#06060A"/>
+      </radialGradient>
+    
+  </defs>
+  
+      <rect width="440" height="440" fill="url(#bg-BRET)"/>
+      <polygon points="220,10 15,440 120,440" fill="#F472B6" opacity="0.16"/>
+      <polygon points="220,10 320,440 425,440" fill="#F472B6" opacity="0.16"/>
+      <polygon points="220,10 155,440 285,440" fill="#FDE68A" opacity="0.09"/>
+    
+  <rect width="440" height="440" fill="url(#halftone-BRET)"/>
+  <!-- Arena Ring Ropes -->
+  <line x1="0" y1="322" x2="440" y2="322" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  <line x1="0" y1="348" x2="440" y2="348" stroke="#E4E4E7" stroke-width="3" opacity="0.28"/>
+  <line x1="0" y1="374" x2="440" y2="374" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  
+      <!-- Long Wet-Look Black Hair -->
+      <path d="M144 106 Q116 185 112 276 L328 276 Q324 185 296 106 Q268 68 220 68 Q172 68 144 106 Z" fill="#111116" stroke="#050507" stroke-width="5.5"/>
+      <!-- Leather Jacket with Pink Accent Stripes -->
+      <path d="M48 440 L80 280 Q114 238 176 232 L264 232 Q326 238 360 280 L392 440 Z" fill="#14141B" stroke="#050507" stroke-width="6"/>
+      <path d="M174 232 L198 440 L242 440 L266 232 Z" fill="#EC4899" stroke="#050507" stroke-width="4.5"/>
+      <path d="M98 286 L154 440 M342 286 L286 440" stroke="#EC4899" stroke-width="7" stroke-linecap="round"/>
+      <!-- Neck -->
+      <rect x="188" y="190" width="64" height="50" rx="12" fill="#D89A72" stroke="#050507" stroke-width="4.5"/>
+      <!-- Sharp Determined Face -->
+      <path d="M164 116 Q164 82 220 82 Q276 82 276 116 L268 188 Q250 220 220 220 Q190 220 172 188 Z" fill="#EBB48E" stroke="#050507" stroke-width="5.5"/>
+      <!-- Intense Stoic Mouth & Chin -->
+      <line x1="202" y1="194" x2="238" y2="194" stroke="#050507" stroke-width="4" stroke-linecap="round"/>
+      <!-- Iconic Hot-Pink Mirrored Visor Sunglasses -->
+      <path d="M160 132 L280 132 L274 166 Q246 172 226 158 L214 158 Q194 172 166 166 Z" fill="#EC4899" stroke="#050507" stroke-width="4.5"/>
+      <line x1="176" y1="140" x2="210" y2="160" stroke="#FBCFE8" stroke-width="4" stroke-linecap="round"/>
+      <line x1="240" y1="140" x2="268" y2="156" stroke="#FBCFE8" stroke-width="3" stroke-linecap="round"/>
+      <!-- Stray Wet Forelocks -->
+      <path d="M162 108 Q186 78 220 86 Q254 78 278 108" stroke="#111116" stroke-width="14" stroke-linecap="round"/>
+      <path d="M210 88 Q206 118 198 130 M236 90 Q242 115 248 128" stroke="#050507" stroke-width="5" stroke-linecap="round"/>
+    
+  <!-- Comic Ink Frame -->
+  <rect x="4" y="4" width="432" height="432" rx="14" stroke="#09090D" stroke-width="8"/>
+  <rect x="6" y="6" width="428" height="428" rx="12" stroke="#F59E0B" stroke-width="1.5" opacity="0.4"/>
+</svg>

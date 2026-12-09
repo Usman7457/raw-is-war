@@ -1,0 +1,44 @@
+<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="halftone-ROCK" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.06"/>
+    </pattern>
+    
+      <radialGradient id="bg-ROCK" cx="50%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#CA8A04" stop-opacity="0.7"/>
+        <stop offset="55%" stop-color="#160C0E"/>
+        <stop offset="100%" stop-color="#06060A"/>
+      </radialGradient>
+    
+  </defs>
+  
+      <rect width="440" height="440" fill="url(#bg-ROCK)"/>
+      <polygon points="220,10 15,440 120,440" fill="#EF4444" opacity="0.16"/>
+      <polygon points="220,10 320,440 425,440" fill="#EF4444" opacity="0.16"/>
+      <polygon points="220,10 155,440 285,440" fill="#FDE68A" opacity="0.09"/>
+    
+  <rect width="440" height="440" fill="url(#halftone-ROCK)"/>
+  <!-- Arena Ring Ropes -->
+  <line x1="0" y1="322" x2="440" y2="322" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  <line x1="0" y1="348" x2="440" y2="348" stroke="#E4E4E7" stroke-width="3" opacity="0.28"/>
+  <line x1="0" y1="374" x2="440" y2="374" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  
+      <path d="M50 440 L80 278 Q116 238 176 232 L264 232 Q324 238 360 278 L390 440 Z" fill="#C98A63" stroke="#050507" stroke-width="5.5"/>
+      <path d="M116 248 L174 232 L188 440 L102 440 Z" fill="#111116" stroke="#D4AF37" stroke-width="4"/>
+      <path d="M324 248 L266 232 L252 440 L338 440 Z" fill="#111116" stroke="#D4AF37" stroke-width="4"/>
+      <rect x="186" y="186" width="68" height="52" rx="14" fill="#B87A54" stroke="#050507" stroke-width="4.5"/>
+      <path d="M164 118 Q164 82 220 82 Q276 82 276 118 L270 186 Q250 220 220 220 Q190 220 170 186 Z" fill="#CF916A" stroke="#050507" stroke-width="5.5"/>
+      <path d="M166 108 Q220 74 274 108 Q260 76 220 76 Q180 76 166 108 Z" fill="#18181B"/>
+      <!-- Raised People's Eyebrow -->
+      <path d="M178 128 Q196 116 212 128" stroke="#050507" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      <path d="M228 134 L262 132" stroke="#050507" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Wrap-around Sunglasses -->
+      <rect x="172" y="138" width="42" height="22" rx="6" fill="#09090D" stroke="#FACC15" stroke-width="3.5"/>
+      <rect x="226" y="138" width="42" height="22" rx="6" fill="#09090D" stroke="#FACC15" stroke-width="3.5"/>
+      <line x1="214" y1="146" x2="226" y2="146" stroke="#FACC15" stroke-width="3.5"/>
+      <path d="M198 186 Q224 198 246 180" stroke="#050507" stroke-width="4.5" stroke-linecap="round"/>
+    
+  <!-- Comic Ink Frame -->
+  <rect x="4" y="4" width="432" height="432" rx="14" stroke="#09090D" stroke-width="8"/>
+  <rect x="6" y="6" width="428" height="428" rx="12" stroke="#F59E0B" stroke-width="1.5" opacity="0.4"/>
+</svg>

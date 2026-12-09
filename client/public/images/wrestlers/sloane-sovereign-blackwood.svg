@@ -1,0 +1,37 @@
+<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="halftone-SLOANE" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.06"/>
+    </pattern>
+    
+      <radialGradient id="bg-SLOANE" cx="50%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.7"/>
+        <stop offset="55%" stop-color="#120D1B"/>
+        <stop offset="100%" stop-color="#06060A"/>
+      </radialGradient>
+    
+  </defs>
+  
+      <rect width="440" height="440" fill="url(#bg-SLOANE)"/>
+      <polygon points="220,10 15,440 120,440" fill="#FDE047" opacity="0.16"/>
+      <polygon points="220,10 320,440 425,440" fill="#FDE047" opacity="0.16"/>
+      <polygon points="220,10 155,440 285,440" fill="#FDE68A" opacity="0.09"/>
+    
+  <rect width="440" height="440" fill="url(#halftone-SLOANE)"/>
+  <!-- Arena Ring Ropes -->
+  <line x1="0" y1="322" x2="440" y2="322" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  <line x1="0" y1="348" x2="440" y2="348" stroke="#E4E4E7" stroke-width="3" opacity="0.28"/>
+  <line x1="0" y1="374" x2="440" y2="374" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  
+      <path d="M142 110 Q130 165 138 220 L302 220 Q310 165 298 110 Q272 68 220 68 Q168 68 142 110 Z" fill="#F8FAFC" stroke="#050507" stroke-width="5"/>
+      <path d="M62 440 L90 278 Q128 236 182 232 L258 232 Q312 236 350 278 L378 440 Z" fill="#1E1B2E" stroke="#FDE047" stroke-width="5"/>
+      <rect x="196" y="190" width="48" height="46" rx="12" fill="#F1C3A8" stroke="#050507" stroke-width="4.5"/>
+      <path d="M170 120 Q170 88 220 88 Q270 88 270 120 L262 184 Q246 216 220 216 Q194 216 178 184 Z" fill="#FAD2BA" stroke="#050507" stroke-width="5"/>
+      <polygon points="184,96 196,68 212,86 220,62 228,86 244,68 256,96" fill="#FACC15" stroke="#050507" stroke-width="3.5"/>
+      <circle cx="196" cy="144" r="5" fill="#050507"/><circle cx="244" cy="144" r="5" fill="#050507"/>
+      <path d="M202 184 Q220 192 242 178" stroke="#6D28D9" stroke-width="4" stroke-linecap="round"/>
+    
+  <!-- Comic Ink Frame -->
+  <rect x="4" y="4" width="432" height="432" rx="14" stroke="#09090D" stroke-width="8"/>
+  <rect x="6" y="6" width="428" height="428" rx="12" stroke="#F59E0B" stroke-width="1.5" opacity="0.4"/>
+</svg>

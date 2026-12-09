@@ -1,0 +1,96 @@
+<svg viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="arena-sky" cx="50%" cy="22%" r="70%">
+      <stop offset="0%" stop-color="#3F0A0A" />
+      <stop offset="45%" stop-color="#14070B" />
+      <stop offset="100%" stop-color="#050507" />
+    </radialGradient>
+    <linearGradient id="beam-left" x1="0.2" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="beam-center" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="beam-right" x1="0.8" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="ring-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.28" />
+      <stop offset="65%" stop-color="#DC2626" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#050507" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ramp" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#991B1B" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#18181B" stop-opacity="0.95" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#arena-sky)" />
+
+  <!-- Stadium Upper Bowl Crowd Tiers -->
+  <path d="M0 420 Q960 290 1920 420 L1920 1080 L0 1080 Z" fill="#09090D" />
+  <path d="M0 510 Q960 390 1920 510 L1920 1080 L0 1080 Z" fill="#0D0D13" />
+  <path d="M0 610 Q960 515 1920 610 L1920 1080 L0 1080 Z" fill="#07070A" />
+
+  <!-- Distant Arena Camera Flashes / Crowd Lights -->
+  <g fill="#FDE68A" opacity="0.38">
+    <circle cx="210" cy="460" r="2.2" /><circle cx="340" cy="495" r="1.8" /><circle cx="480" cy="445" r="2.5" />
+    <circle cx="630" cy="520" r="2" /><circle cx="1290" cy="510" r="2.2" /><circle cx="1440" cy="455" r="2.4" />
+    <circle cx="1590" cy="490" r="1.9" /><circle cx="1740" cy="445" r="2.3" /><circle cx="160" cy="590" r="2" />
+    <circle cx="310" cy="640" r="1.7" /><circle cx="1610" cy="635" r="2" /><circle cx="1790" cy="585" r="2.2" />
+  </g>
+  <g fill="#EF4444" opacity="0.45">
+    <circle cx="260" cy="530" r="2" /><circle cx="520" cy="575" r="2.4" /><circle cx="1390" cy="570" r="2.1" />
+    <circle cx="1680" cy="540" r="2.5" /><circle cx="410" cy="675" r="1.8" /><circle cx="1510" cy="680" r="1.9" />
+  </g>
+
+  <!-- Overhead Lighting Rig Truss -->
+  <rect x="340" y="70" width="1240" height="24" fill="#18181F" stroke="#3F3F46" stroke-width="2" />
+  <rect x="640" y="135" width="640" height="18" fill="#18181F" stroke="#52525B" stroke-width="2" />
+  <line x1="340" y1="94" x2="640" y2="135" stroke="#3F3F46" stroke-width="3" />
+  <line x1="1580" y1="94" x2="1280" y2="135" stroke="#3F3F46" stroke-width="3" />
+
+  <!-- Volumetric Spotlights -->
+  <polygon points="440,94 120,1080 760,1080" fill="url(#beam-left)" />
+  <polygon points="960,152 620,1080 1300,1080" fill="url(#beam-center)" />
+  <polygon points="1480,94 1160,1080 1800,1080" fill="url(#beam-right)" />
+
+  <!-- Entrance Monolith & Pyro -->
+  <rect x="810" y="340" width="300" height="155" rx="6" fill="#111118" stroke="#D4AF37" stroke-width="2.5" />
+  <rect x="828" y="358" width="264" height="118" fill="#450A0A" opacity="0.7" />
+  <polygon points="880,495 1040,495 1095,695 825,695" fill="url(#ramp)" opacity="0.88" />
+  <line x1="785" y1="490" x2="755" y2="310" stroke="#F59E0B" stroke-width="4" stroke-dasharray="6 10" opacity="0.7" />
+  <line x1="1135" y1="490" x2="1165" y2="310" stroke="#F59E0B" stroke-width="4" stroke-dasharray="6 10" opacity="0.7" />
+
+  <!-- Illuminated Center Wrestling Ring -->
+  <ellipse cx="960" cy="830" rx="520" ry="185" fill="url(#ring-glow)" />
+  <!-- Ring Apron -->
+  <polygon points="560,795 960,945 1360,795 1360,865 960,1015 560,865" fill="#7F1D1D" stroke="#18181B" stroke-width="3" />
+  <!-- Ring Mat -->
+  <polygon points="560,795 960,670 1360,795 960,945" fill="#1C1C24" stroke="#52525B" stroke-width="3" />
+  <ellipse cx="960" cy="804" rx="115" ry="42" fill="#111116" stroke="#D4AF37" stroke-width="2.5" />
+
+  <!-- Ring Corner Posts & Ropes -->
+  <rect x="953" y="560" width="14" height="112" rx="3" fill="#D4AF37" />
+  <rect x="553" y="678" width="14" height="118" rx="3" fill="#D4AF37" />
+  <rect x="1353" y="678" width="14" height="118" rx="3" fill="#D4AF37" />
+  <rect x="953" y="822" width="14" height="125" rx="3" fill="#D4AF37" />
+
+  <g stroke="#DC2626" stroke-width="4" opacity="0.92">
+    <line x1="960" y1="582" x2="560" y2="700" /><line x1="960" y1="582" x2="1360" y2="700" />
+    <line x1="560" y1="700" x2="960" y2="844" /><line x1="1360" y1="700" x2="960" y2="844" />
+    <line x1="960" y1="636" x2="560" y2="754" /><line x1="960" y1="636" x2="1360" y2="754" />
+    <line x1="560" y1="754" x2="960" y2="898" /><line x1="1360" y1="754" x2="960" y2="898" />
+  </g>
+  <g stroke="#F4F4F5" stroke-width="3" opacity="0.88">
+    <line x1="960" y1="609" x2="560" y2="727" /><line x1="960" y1="609" x2="1360" y2="727" />
+    <line x1="560" y1="727" x2="960" y2="871" /><line x1="1360" y1="727" x2="960" y2="871" />
+  </g>
+
+  <!-- Silhouette Crowd Foreground -->
+  <path d="M0 980 Q140 940 280 990 Q410 950 540 1005 Q690 960 840 1020 L840 1080 L0 1080 Z" fill="#040406" />
+  <path d="M1080 1020 Q1230 960 1380 1005 Q1510 950 1640 990 Q1780 940 1920 980 L1920 1080 L1080 1080 Z" fill="#040406" />
+</svg>

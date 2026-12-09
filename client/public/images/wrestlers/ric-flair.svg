@@ -1,0 +1,46 @@
+<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="halftone-FLAIR" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.06"/>
+    </pattern>
+    
+      <radialGradient id="bg-FLAIR" cx="50%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#CA8A04" stop-opacity="0.7"/>
+        <stop offset="55%" stop-color="#161108"/>
+        <stop offset="100%" stop-color="#06060A"/>
+      </radialGradient>
+    
+  </defs>
+  
+      <rect width="440" height="440" fill="url(#bg-FLAIR)"/>
+      <polygon points="220,10 15,440 120,440" fill="#FDE047" opacity="0.16"/>
+      <polygon points="220,10 320,440 425,440" fill="#FDE047" opacity="0.16"/>
+      <polygon points="220,10 155,440 285,440" fill="#FDE68A" opacity="0.09"/>
+    
+  <rect width="440" height="440" fill="url(#halftone-FLAIR)"/>
+  <!-- Arena Ring Ropes -->
+  <line x1="0" y1="322" x2="440" y2="322" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  <line x1="0" y1="348" x2="440" y2="348" stroke="#E4E4E7" stroke-width="3" opacity="0.28"/>
+  <line x1="0" y1="374" x2="440" y2="374" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  
+      <!-- Shimmering Gold & Feather Nature Boy Robe -->
+      <path d="M40 440 L70 250 Q125 212 182 226 L258 226 Q315 212 370 250 L400 440 Z" fill="#EAB308" stroke="#050507" stroke-width="6"/>
+      <path d="M88 232 Q115 268 148 250 Q168 288 188 260 L196 440 L84 440 Z" fill="#FEF08A" stroke="#050507" stroke-width="3.5"/>
+      <path d="M352 232 Q325 268 292 250 Q272 288 252 260 L244 440 L356 440 Z" fill="#FEF08A" stroke="#050507" stroke-width="3.5"/>
+      <polygon points="220,256 264,440 176,440" fill="#D99B78" stroke="#050507" stroke-width="4"/>
+      <!-- Platinum Blonde Feathered Hair -->
+      <path d="M150 112 Q165 56 226 56 Q288 58 292 118 Q280 94 220 94 Q165 94 150 112 Z" fill="#FEF9C3" stroke="#050507" stroke-width="5"/>
+      <!-- Face -->
+      <path d="M164 114 Q164 88 220 88 Q276 88 276 114 L268 188 Q250 222 220 222 Q190 222 172 188 Z" fill="#EFB893" stroke="#050507" stroke-width="5"/>
+      <path d="M180 132 L206 126 M260 132 L234 126" stroke="#A16207" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="194" cy="144" r="5" fill="#050507"/><circle cx="246" cy="144" r="5" fill="#050507"/>
+      <!-- Wide "WOOOO!" Smile -->
+      <path d="M196 184 Q220 208 244 184 Z" fill="#FFFFFF" stroke="#050507" stroke-width="3.5"/>
+      <!-- Sparkles -->
+      <path d="M84 96 L90 112 L106 118 L90 124 L84 140 L78 124 L62 118 L78 112 Z" fill="#FEF08A"/>
+      <path d="M352 88 L358 104 L374 110 L358 116 L352 132 L346 116 L330 110 L346 104 Z" fill="#FEF08A"/>
+    
+  <!-- Comic Ink Frame -->
+  <rect x="4" y="4" width="432" height="432" rx="14" stroke="#09090D" stroke-width="8"/>
+  <rect x="6" y="6" width="428" height="428" rx="12" stroke="#F59E0B" stroke-width="1.5" opacity="0.4"/>
+</svg>

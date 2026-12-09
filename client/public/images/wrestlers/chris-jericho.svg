@@ -1,0 +1,45 @@
+<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="halftone-Y2J" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.06"/>
+    </pattern>
+    
+      <radialGradient id="bg-Y2J" cx="50%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#4338CA" stop-opacity="0.7"/>
+        <stop offset="55%" stop-color="#0C0C18"/>
+        <stop offset="100%" stop-color="#06060A"/>
+      </radialGradient>
+    
+  </defs>
+  
+      <rect width="440" height="440" fill="url(#bg-Y2J)"/>
+      <polygon points="220,10 15,440 120,440" fill="#38BDF8" opacity="0.16"/>
+      <polygon points="220,10 320,440 425,440" fill="#38BDF8" opacity="0.16"/>
+      <polygon points="220,10 155,440 285,440" fill="#FDE68A" opacity="0.09"/>
+    
+  <rect width="440" height="440" fill="url(#halftone-Y2J)"/>
+  <!-- Arena Ring Ropes -->
+  <line x1="0" y1="322" x2="440" y2="322" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  <line x1="0" y1="348" x2="440" y2="348" stroke="#E4E4E7" stroke-width="3" opacity="0.28"/>
+  <line x1="0" y1="374" x2="440" y2="374" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  
+      <!-- Spiky Blonde Hair & Top Spikes -->
+      <path d="M150 118 L142 74 L178 92 L204 52 L226 84 L256 54 L274 96 L300 78 L290 120 Q296 196 286 236 L154 236 Q144 196 150 118 Z" fill="#FACC15" stroke="#050507" stroke-width="5"/>
+      <!-- Sequined Black & Silver Jacket + Scarf -->
+      <path d="M50 440 L82 280 Q118 238 178 232 L262 232 Q322 238 358 280 L390 440 Z" fill="#1E1B2E" stroke="#050507" stroke-width="6"/>
+      <path d="M168 232 L200 440 L240 440 L272 232 Z" fill="#D99B78" stroke="#050507" stroke-width="4"/>
+      <path d="M152 246 Q220 278 288 246 L274 282 Q220 308 166 282 Z" fill="#38BDF8" stroke="#050507" stroke-width="4"/>
+      <!-- Neck -->
+      <rect x="190" y="192" width="60" height="46" rx="12" fill="#D99B78" stroke="#050507" stroke-width="4.5"/>
+      <!-- Face -->
+      <path d="M166 120 Q166 88 220 88 Q274 88 274 120 L268 188 Q250 220 220 220 Q190 220 172 188 Z" fill="#F0BA94" stroke="#050507" stroke-width="5"/>
+      <path d="M180 132 L212 138 M260 132 L228 138" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="195" cy="147" r="5" fill="#050507"/><circle cx="245" cy="147" r="5" fill="#050507"/>
+      <path d="M196 184 Q220 200 244 182" stroke="#050507" stroke-width="4" stroke-linecap="round"/>
+      <!-- Soul Patch -->
+      <polygon points="213,198 227,198 220,214" fill="#78350F"/>
+    
+  <!-- Comic Ink Frame -->
+  <rect x="4" y="4" width="432" height="432" rx="14" stroke="#09090D" stroke-width="8"/>
+  <rect x="6" y="6" width="428" height="428" rx="12" stroke="#F59E0B" stroke-width="1.5" opacity="0.4"/>
+</svg>

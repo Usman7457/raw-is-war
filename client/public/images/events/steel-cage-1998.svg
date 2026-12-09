@@ -1,0 +1,20 @@
+<svg viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="ev-steel-cage-1998.svg" cx="50%" cy="20%" r="80%">
+      <stop offset="0%" stop-color="#7F1D1D" stop-opacity="0.75"/>
+      <stop offset="60%" stop-color="#12121A"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#ev-steel-cage-1998.svg)"/>
+  <polygon points="400,0 130,450 670,450" fill="#F97316" opacity="0.1"/>
+  <polygon points="160,315 400,245 640,315 400,395" fill="#181822" stroke="#F97316" stroke-width="2.5"/>
+  <line x1="160" y1="275" x2="400" y2="205" stroke="#DC2626" stroke-width="3"/>
+  <line x1="640" y1="275" x2="400" y2="205" stroke="#DC2626" stroke-width="3"/>
+  <line x1="160" y1="275" x2="400" y2="355" stroke="#DC2626" stroke-width="3"/>
+  <line x1="640" y1="275" x2="400" y2="355" stroke="#DC2626" stroke-width="3"/>
+  <rect x="394" y="185" width="12" height="65" fill="#F97316"/>
+  <rect x="154" y="255" width="12" height="65" fill="#F97316"/>
+  <rect x="634" y="255" width="12" height="65" fill="#F97316"/>
+  <text x="400" y="74" text-anchor="middle" fill="#F97316" font-family="'Bebas Neue', sans-serif" font-size="38" letter-spacing="6">CRIMSON STEEL CAGE</text>
+</svg>

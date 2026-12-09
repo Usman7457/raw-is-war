@@ -1,0 +1,40 @@
+<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="halftone-TITUS" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.06"/>
+    </pattern>
+    
+      <radialGradient id="bg-TITUS" cx="50%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#B45309" stop-opacity="0.7"/>
+        <stop offset="55%" stop-color="#111015"/>
+        <stop offset="100%" stop-color="#06060A"/>
+      </radialGradient>
+    
+  </defs>
+  
+      <rect width="440" height="440" fill="url(#bg-TITUS)"/>
+      <polygon points="220,10 15,440 120,440" fill="#FBBF24" opacity="0.16"/>
+      <polygon points="220,10 320,440 425,440" fill="#FBBF24" opacity="0.16"/>
+      <polygon points="220,10 155,440 285,440" fill="#FDE68A" opacity="0.09"/>
+    
+  <rect width="440" height="440" fill="url(#halftone-TITUS)"/>
+  <!-- Arena Ring Ropes -->
+  <line x1="0" y1="322" x2="440" y2="322" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  <line x1="0" y1="348" x2="440" y2="348" stroke="#E4E4E7" stroke-width="3" opacity="0.28"/>
+  <line x1="0" y1="374" x2="440" y2="374" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  
+      <path d="M40 440 L72 272 Q112 232 174 226 L266 226 Q328 232 368 272 L400 440 Z" fill="#1F1D24" stroke="#050507" stroke-width="6"/>
+      <path d="M150 232 Q220 286 290 232" stroke="#FBBF24" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <rect x="186" y="188" width="68" height="48" rx="12" fill="#5C3622" stroke="#050507" stroke-width="4.5"/>
+      <!-- Flat-top Hair & Heavyweight Jaw -->
+      <rect x="164" y="66" width="112" height="42" rx="8" fill="#111116" stroke="#050507" stroke-width="5"/>
+      <path d="M164 102 L276 102 L270 188 Q252 222 220 222 Q188 222 170 188 Z" fill="#6F422B" stroke="#050507" stroke-width="5"/>
+      <path d="M170 176 Q220 198 270 176 L264 206 Q242 226 220 226 Q198 226 176 206 Z" fill="#111116"/>
+      <circle cx="195" cy="142" r="5" fill="#FFF"/><circle cx="245" cy="142" r="5" fill="#FFF"/>
+      <circle cx="195" cy="142" r="2.5" fill="#050507"/><circle cx="245" cy="142" r="2.5" fill="#050507"/>
+      <path d="M202 186 L238 186" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+    
+  <!-- Comic Ink Frame -->
+  <rect x="4" y="4" width="432" height="432" rx="14" stroke="#09090D" stroke-width="8"/>
+  <rect x="6" y="6" width="428" height="428" rx="12" stroke="#F59E0B" stroke-width="1.5" opacity="0.4"/>
+</svg>

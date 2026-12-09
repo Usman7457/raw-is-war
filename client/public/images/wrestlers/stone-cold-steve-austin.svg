@@ -1,0 +1,30 @@
+<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="spot-SCSA" cx="50%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#14141D"/>
+      <stop offset="100%" stop-color="#060609"/>
+    </radialGradient>
+    <linearGradient id="rim-SCSA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="440" height="440" fill="url(#spot-SCSA)"/>
+  <polygon points="220,0 70,440 370,440" fill="#DC2626" opacity="0.09"/>
+  <g stroke="#F4F4F5" stroke-width="1.4" opacity="0.22"><line x1="220" y1="160" x2="40" y2="30"/><line x1="220" y1="160" x2="400" y2="45"/><line x1="220" y1="160" x2="30" y2="270"/><line x1="220" y1="160" x2="410" y2="290"/></g>
+  <!-- Ring Ropes Silhouette -->
+  <line x1="0" y1="295" x2="440" y2="295" stroke="#DC2626" stroke-width="3" opacity="0.32"/>
+  <line x1="0" y1="322" x2="440" y2="322" stroke="#E4E4E7" stroke-width="2" opacity="0.2"/>
+  <line x1="0" y1="349" x2="440" y2="349" stroke="#DC2626" stroke-width="3" opacity="0.32"/>
+
+  <!-- Broad Shoulders / Studio Bust -->
+  <path d="M68 440 L92 268 Q104 220 165 204 L182 182 Q168 164 168 136 Q168 96 220 96 Q272 96 272 136 Q272 164 258 182 L275 204 Q336 220 348 268 L372 440 Z" fill="#101016" stroke="url(#rim-SCSA)" stroke-width="3"/>
+  <path d="M126 244 Q220 278 314 244" stroke="#F59E0B" stroke-width="2.5" opacity="0.7"/>
+  
+
+  <!-- Chest Crest -->
+  <circle cx="220" cy="316" r="42" fill="#08080C" stroke="url(#rim-SCSA)" stroke-width="2.2"/>
+  <text x="220" y="328" text-anchor="middle" fill="#FDE68A" font-family="'Bebas Neue', Impact, sans-serif" font-size="34" letter-spacing="3">SCSA</text>
+  <text x="220" y="42" text-anchor="middle" fill="#E4E4E7" opacity="0.72" font-family="'Inter', sans-serif" font-size="12" letter-spacing="4" font-weight="700">TEXAS RATTLESNAKE</text>
+</svg>

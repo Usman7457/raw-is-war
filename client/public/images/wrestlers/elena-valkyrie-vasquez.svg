@@ -1,0 +1,41 @@
+<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="halftone-ELENA" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.06"/>
+    </pattern>
+    
+      <radialGradient id="bg-ELENA" cx="50%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#9F1239" stop-opacity="0.7"/>
+        <stop offset="55%" stop-color="#120A12"/>
+        <stop offset="100%" stop-color="#06060A"/>
+      </radialGradient>
+    
+  </defs>
+  
+      <rect width="440" height="440" fill="url(#bg-ELENA)"/>
+      <polygon points="220,10 15,440 120,440" fill="#F59E0B" opacity="0.16"/>
+      <polygon points="220,10 320,440 425,440" fill="#F59E0B" opacity="0.16"/>
+      <polygon points="220,10 155,440 285,440" fill="#FDE68A" opacity="0.09"/>
+    
+  <rect width="440" height="440" fill="url(#halftone-ELENA)"/>
+  <!-- Arena Ring Ropes -->
+  <line x1="0" y1="322" x2="440" y2="322" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  <line x1="0" y1="348" x2="440" y2="348" stroke="#E4E4E7" stroke-width="3" opacity="0.28"/>
+  <line x1="0" y1="374" x2="440" y2="374" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  
+      <path d="M138 110 Q114 190 120 276 L320 276 Q326 190 302 110 Q272 68 220 68 Q168 68 138 110 Z" fill="#1F1218" stroke="#050507" stroke-width="5.5"/>
+      <path d="M74 440 L98 282 Q128 240 182 234 L258 234 Q312 240 342 282 L366 440 Z" fill="#9F1239" stroke="#050507" stroke-width="5.5"/>
+      <polygon points="154,236 184,234 194,292 140,276" fill="#F59E0B" stroke="#050507" stroke-width="3.5"/>
+      <polygon points="286,236 256,234 246,292 300,276" fill="#F59E0B" stroke="#050507" stroke-width="3.5"/>
+      <rect x="194" y="192" width="52" height="46" rx="12" fill="#D99B78" stroke="#050507" stroke-width="4.5"/>
+      <path d="M168 122 Q168 86 220 86 Q272 86 272 122 L264 186 Q246 218 220 218 Q194 218 176 186 Z" fill="#E8AC88" stroke="#050507" stroke-width="5"/>
+      <!-- Valkyrie Gold Winged Headband -->
+      <path d="M164 116 L276 116 L268 100 L172 100 Z" fill="#FBBF24" stroke="#050507" stroke-width="3.5"/>
+      <path d="M164 110 L132 84 L156 118 M276 110 L308 84 L284 118" fill="#FDE047" stroke="#050507" stroke-width="3.5"/>
+      <circle cx="196" cy="146" r="5" fill="#050507"/><circle cx="244" cy="146" r="5" fill="#050507"/>
+      <path d="M202 184 Q220 196 238 184" stroke="#881337" stroke-width="4" stroke-linecap="round"/>
+    
+  <!-- Comic Ink Frame -->
+  <rect x="4" y="4" width="432" height="432" rx="14" stroke="#09090D" stroke-width="8"/>
+  <rect x="6" y="6" width="428" height="428" rx="12" stroke="#F59E0B" stroke-width="1.5" opacity="0.4"/>
+</svg>

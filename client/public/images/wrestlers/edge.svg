@@ -1,0 +1,47 @@
+<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="halftone-EDGE" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.06"/>
+    </pattern>
+    
+      <radialGradient id="bg-EDGE" cx="50%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#991B1B" stop-opacity="0.7"/>
+        <stop offset="55%" stop-color="#0E0B10"/>
+        <stop offset="100%" stop-color="#06060A"/>
+      </radialGradient>
+    
+  </defs>
+  
+      <rect width="440" height="440" fill="url(#bg-EDGE)"/>
+      <polygon points="220,10 15,440 120,440" fill="#EF4444" opacity="0.16"/>
+      <polygon points="220,10 320,440 425,440" fill="#EF4444" opacity="0.16"/>
+      <polygon points="220,10 155,440 285,440" fill="#FDE68A" opacity="0.09"/>
+    
+  <rect width="440" height="440" fill="url(#halftone-EDGE)"/>
+  <!-- Arena Ring Ropes -->
+  <line x1="0" y1="322" x2="440" y2="322" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  <line x1="0" y1="348" x2="440" y2="348" stroke="#E4E4E7" stroke-width="3" opacity="0.28"/>
+  <line x1="0" y1="374" x2="440" y2="374" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  
+      <!-- Long Dirty-Blonde Hair -->
+      <path d="M138 112 Q108 190 100 294 L340 294 Q332 190 302 112 Q272 64 220 64 Q168 64 138 112 Z" fill="#CA8A04" stroke="#050507" stroke-width="5.5"/>
+      <!-- High-Collar Leather Coat -->
+      <path d="M46 440 L76 276 Q116 234 176 230 L264 230 Q324 234 364 276 L394 440 Z" fill="#18181F" stroke="#050507" stroke-width="6"/>
+      <polygon points="154,230 182,192 204,264" fill="#DC2626" stroke="#050507" stroke-width="4"/>
+      <polygon points="286,230 258,192 236,264" fill="#DC2626" stroke="#050507" stroke-width="4"/>
+      <rect x="190" y="190" width="60" height="52" rx="12" fill="#D89A72" stroke="#050507" stroke-width="4.5"/>
+      <!-- Face + Beard -->
+      <path d="M166 122 Q166 88 220 88 Q274 88 274 122 L268 188 Q250 220 220 220 Q190 220 172 188 Z" fill="#EBB48E" stroke="#050507" stroke-width="5"/>
+      <path d="M174 180 Q220 208 266 180 L260 202 Q240 224 220 224 Q200 224 180 202 Z" fill="#78350F" opacity="0.85"/>
+      <!-- Wide Intense Eyes + Shades on Forehead -->
+      <circle cx="195" cy="148" r="9" fill="#FFF" stroke="#050507" stroke-width="3"/>
+      <circle cx="245" cy="148" r="9" fill="#FFF" stroke="#050507" stroke-width="3"/>
+      <circle cx="195" cy="148" r="4" fill="#050507"/><circle cx="245" cy="148" r="4" fill="#050507"/>
+      <rect x="174" y="96" width="38" height="18" rx="6" fill="#09090D" stroke="#DC2626" stroke-width="3"/>
+      <rect x="228" y="96" width="38" height="18" rx="6" fill="#09090D" stroke="#DC2626" stroke-width="3"/>
+      <path d="M196 190 Q220 180 244 190" stroke="#050507" stroke-width="4" stroke-linecap="round"/>
+    
+  <!-- Comic Ink Frame -->
+  <rect x="4" y="4" width="432" height="432" rx="14" stroke="#09090D" stroke-width="8"/>
+  <rect x="6" y="6" width="428" height="428" rx="12" stroke="#F59E0B" stroke-width="1.5" opacity="0.4"/>
+</svg>

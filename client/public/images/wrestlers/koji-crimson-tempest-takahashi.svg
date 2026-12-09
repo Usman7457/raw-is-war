@@ -1,0 +1,40 @@
+<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="halftone-KOJI" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.06"/>
+    </pattern>
+    
+      <radialGradient id="bg-KOJI" cx="50%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#DC2626" stop-opacity="0.7"/>
+        <stop offset="55%" stop-color="#0D0E14"/>
+        <stop offset="100%" stop-color="#06060A"/>
+      </radialGradient>
+    
+  </defs>
+  
+      <rect width="440" height="440" fill="url(#bg-KOJI)"/>
+      <polygon points="220,10 15,440 120,440" fill="#FFFFFF" opacity="0.16"/>
+      <polygon points="220,10 320,440 425,440" fill="#FFFFFF" opacity="0.16"/>
+      <polygon points="220,10 155,440 285,440" fill="#FDE68A" opacity="0.09"/>
+    
+  <rect width="440" height="440" fill="url(#halftone-KOJI)"/>
+  <!-- Arena Ring Ropes -->
+  <line x1="0" y1="322" x2="440" y2="322" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  <line x1="0" y1="348" x2="440" y2="348" stroke="#E4E4E7" stroke-width="3" opacity="0.28"/>
+  <line x1="0" y1="374" x2="440" y2="374" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  
+      <path d="M58 440 L86 278 Q118 240 178 234 L262 234 Q322 240 354 278 L382 440 Z" fill="#18181F" stroke="#050507" stroke-width="5.5"/>
+      <path d="M174 234 L204 440 L236 440 L266 234 Z" fill="#DC2626" stroke="#050507" stroke-width="4.5"/>
+      <rect x="192" y="190" width="56" height="48" rx="12" fill="#E6B28B" stroke="#050507" stroke-width="4.5"/>
+      <path d="M166 122 Q166 86 220 86 Q274 86 274 122 L268 188 Q250 218 220 218 Q190 218 172 188 Z" fill="#F2C29E" stroke="#050507" stroke-width="5"/>
+      <!-- Spiky Anime Hair & White Headband -->
+      <path d="M150 116 L136 74 L178 90 L208 50 L226 84 L264 56 L282 96 L306 82 L290 120 Z" fill="#111116" stroke="#050507" stroke-width="4.5"/>
+      <rect x="164" y="106" width="112" height="16" rx="3" fill="#FFFFFF" stroke="#050507" stroke-width="3.5"/>
+      <path d="M180 136 L210 144 M260 136 L230 144" stroke="#050507" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="196" cy="150" r="5" fill="#050507"/><circle cx="244" cy="150" r="5" fill="#050507"/>
+      <line x1="204" y1="190" x2="236" y2="188" stroke="#050507" stroke-width="4" stroke-linecap="round"/>
+    
+  <!-- Comic Ink Frame -->
+  <rect x="4" y="4" width="432" height="432" rx="14" stroke="#09090D" stroke-width="8"/>
+  <rect x="6" y="6" width="428" height="428" rx="12" stroke="#F59E0B" stroke-width="1.5" opacity="0.4"/>
+</svg>

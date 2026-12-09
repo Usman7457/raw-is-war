@@ -1,0 +1,41 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="hist-spot" cx="50%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.35" />
+      <stop offset="45%" stop-color="#7F1D1D" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#07070B" />
+    </radialGradient>
+    <linearGradient id="hist-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#92400E" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="#07070B" />
+  <rect width="800" height="600" fill="url(#hist-spot)" />
+
+  <!-- Overhead Spotlight Cone -->
+  <polygon points="400,0 110,600 690,600" fill="#D4AF37" opacity="0.08" />
+
+  <!-- Turnbuckle Post & Ropes Perspective -->
+  <rect x="110" y="90" width="26" height="390" rx="6" fill="#27272A" stroke="#71717A" stroke-width="2" />
+  <rect x="104" y="135" width="38" height="44" rx="6" fill="#991B1B" stroke="#EF4444" stroke-width="2" />
+  <rect x="104" y="215" width="38" height="44" rx="6" fill="#18181B" stroke="#71717A" stroke-width="2" />
+  <rect x="104" y="295" width="38" height="44" rx="6" fill="#991B1B" stroke="#EF4444" stroke-width="2" />
+
+  <line x1="142" y1="157" x2="800" y2="215" stroke="#DC2626" stroke-width="9" />
+  <line x1="142" y1="237" x2="800" y2="295" stroke="#E4E4E7" stroke-width="8" opacity="0.85" />
+  <line x1="142" y1="317" x2="800" y2="375" stroke="#DC2626" stroke-width="9" />
+
+  <!-- Ring Mat Canvas -->
+  <polygon points="0,470 800,410 800,600 0,600" fill="#14141B" stroke="#3F3F46" stroke-width="2" />
+
+  <!-- Championship Belt Resting on Canvas -->
+  <path d="M210 475 Q410 455 615 475 L615 535 Q410 558 210 535 Z" fill="#0B0B10" stroke="#3F3F46" stroke-width="3" />
+  <rect x="255" y="478" width="44" height="54" rx="8" fill="url(#hist-gold)" stroke="#18181B" stroke-width="2" />
+  <rect x="526" y="478" width="44" height="54" rx="8" fill="url(#hist-gold)" stroke="#18181B" stroke-width="2" />
+  <polygon points="412,430 468,452 480,505 468,556 412,578 356,556 344,505 356,452" fill="url(#hist-gold)" stroke="#18181B" stroke-width="3" />
+  <polygon points="412,445 454,463 463,505 454,545 412,563 370,545 361,505 370,463" fill="#111116" stroke="#FDE68A" stroke-width="1.5" />
+  <circle cx="412" cy="505" r="24" fill="url(#hist-gold)" opacity="0.3" />
+  <circle cx="412" cy="505" r="9" fill="#DC2626" />
+</svg>

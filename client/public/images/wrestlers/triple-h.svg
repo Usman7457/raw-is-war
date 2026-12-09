@@ -1,0 +1,54 @@
+<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="halftone-HHH" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.06"/>
+    </pattern>
+    
+      <radialGradient id="bg-HHH" cx="50%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#15803D" stop-opacity="0.7"/>
+        <stop offset="55%" stop-color="#0F1715"/>
+        <stop offset="100%" stop-color="#06060A"/>
+      </radialGradient>
+    
+  </defs>
+  
+      <rect width="440" height="440" fill="url(#bg-HHH)"/>
+      <polygon points="220,10 15,440 120,440" fill="#D4AF37" opacity="0.16"/>
+      <polygon points="220,10 320,440 425,440" fill="#D4AF37" opacity="0.16"/>
+      <polygon points="220,10 155,440 285,440" fill="#FDE68A" opacity="0.09"/>
+    
+  <rect width="440" height="440" fill="url(#halftone-HHH)"/>
+  <!-- Arena Ring Ropes -->
+  <line x1="0" y1="322" x2="440" y2="322" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  <line x1="0" y1="348" x2="440" y2="348" stroke="#E4E4E7" stroke-width="3" opacity="0.28"/>
+  <line x1="0" y1="374" x2="440" y2="374" stroke="#DC2626" stroke-width="4" opacity="0.45"/>
+  
+      <!-- Flowing Golden Blonde Hair -->
+      <path d="M138 110 Q110 190 102 290 L338 290 Q330 190 302 110 Q270 64 220 64 Q170 64 138 110 Z" fill="#D4A338" stroke="#050507" stroke-width="5.5"/>
+      <path d="M126 175 Q116 230 112 280 M314 175 Q324 230 328 280" stroke="#926A18" stroke-width="4" stroke-linecap="round"/>
+      <!-- Broad Triceps & Denim/Leather Vest -->
+      <path d="M44 440 L74 282 Q105 240 176 232 L264 232 Q335 240 366 282 L396 440 Z" fill="#E3AA82" stroke="#050507" stroke-width="5.5"/>
+      <path d="M110 250 L176 232 L192 440 L94 440 Z" fill="#18181F" stroke="#050507" stroke-width="5"/>
+      <path d="M330 250 L264 232 L248 440 L346 440 Z" fill="#18181F" stroke="#050507" stroke-width="5"/>
+      <!-- Gold Collar Studs / Crown Trim -->
+      <circle cx="152" cy="276" r="5" fill="#D4AF37"/><circle cx="154" cy="316" r="5" fill="#D4AF37"/>
+      <circle cx="288" cy="276" r="5" fill="#D4AF37"/><circle cx="286" cy="316" r="5" fill="#D4AF37"/>
+      <!-- Muscular Neck & Traps -->
+      <path d="M174 238 L188 188 L252 188 L266 238 Z" fill="#D4956A" stroke="#050507" stroke-width="4.5"/>
+      <!-- Jaw & Face -->
+      <path d="M162 118 Q162 82 220 82 Q278 82 278 118 L272 188 Q254 222 220 222 Q186 222 168 188 Z" fill="#EBB48E" stroke="#050507" stroke-width="5.5"/>
+      <!-- Forehead & Heavy Brow -->
+      <path d="M178 134 L212 142 L206 149 L176 144 Z" fill="#926A18"/>
+      <path d="M262 134 L228 142 L234 149 L264 144 Z" fill="#926A18"/>
+      <circle cx="195" cy="149" r="5" fill="#18181B"/><circle cx="245" cy="149" r="5" fill="#18181B"/>
+      <path d="M214 145 L210 172 L230 172 L226 145" stroke="#B6764C" stroke-width="3" fill="#DE9E74"/>
+      <!-- Signature Handlebar Mustache & Chiseled Goatee -->
+      <path d="M188 186 Q205 174 220 180 Q235 174 252 186 L252 214 Q236 226 220 226 Q204 226 188 214 Z" fill="#7C5616" stroke="#050507" stroke-width="3.5"/>
+      <path d="M204 191 L236 191" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+      <!-- Top Blonde Locks -->
+      <path d="M158 118 Q186 82 220 90 Q254 82 282 118 Q255 72 220 72 Q185 72 158 118 Z" fill="#EAB308" stroke="#050507" stroke-width="4"/>
+    
+  <!-- Comic Ink Frame -->
+  <rect x="4" y="4" width="432" height="432" rx="14" stroke="#09090D" stroke-width="8"/>
+  <rect x="6" y="6" width="428" height="428" rx="12" stroke="#F59E0B" stroke-width="1.5" opacity="0.4"/>
+</svg>
