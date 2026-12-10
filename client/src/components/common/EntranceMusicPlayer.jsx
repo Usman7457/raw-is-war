@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play, Pause, Volume2, VolumeX, Music } from 'lucide-react';
+import { arenaAudio } from '../../utils/arenaAudio';
 
 export default function EntranceMusicPlayer({
   title,
@@ -13,20 +14,31 @@ export default function EntranceMusicPlayer({
   const [volume, setVolume] = useState(0.7);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [loadFailed, setLoadFailed] = useState(false);
 
-  // Clean up and optionally auto-start entrance/event theme when page mounts or audioUrl changes
+  // Yield sitewide Arena Theme when this custom player has a valid track, and auto-play it cleanly
   useEffect(() => {
     const audio = audioRef.current;
     userPausedRef.current = false;
     setIsPlaying(false);
     setCurrentTime(0);
+    setLoadFailed(false);
+
+    if (!audioUrl) {
+      arenaAudio.setCustomThemeActive(false);
+      return undefined;
+    }
+
+    arenaAudio.setCustomThemeActive(true);
 
     let active = true;
     let onUnlockHandler = null;
 
     const cleanupUnlock = () => {
       if (onUnlockHandler) {
+        window.removeEventListener('pointerdown', onUnlockHandler);
         window.removeEventListener('click', onUnlockHandler);
+        window.removeEventListener('touchend', onUnlockHandler);
         window.removeEventListener('keydown', onUnlockHandler);
         onUnlockHandler = null;
       }
@@ -48,12 +60,14 @@ export default function EntranceMusicPlayer({
             }).catch(() => {});
           }
         };
+        window.addEventListener('pointerdown', onUnlockHandler, { passive: true });
         window.addEventListener('click', onUnlockHandler, { passive: true });
+        window.addEventListener('touchend', onUnlockHandler, { passive: true });
         window.addEventListener('keydown', onUnlockHandler, { passive: true });
       }
     };
 
-    if (autoPlay && audioUrl) {
+    if (autoPlay) {
       tryAutoPlay();
     }
 
@@ -63,6 +77,7 @@ export default function EntranceMusicPlayer({
       if (audio) {
         audio.pause();
       }
+      arenaAudio.setCustomThemeActive(false);
     };
   }, [audioUrl, autoPlay]);
 
@@ -72,8 +87,8 @@ export default function EntranceMusicPlayer({
     }
   }, [volume]);
 
-  // Hide the player completely if no authorized audio exists
-  if (!audioUrl) {
+  // Hide the player and keep sitewide Arena Theme active if no audio exists or fails to load
+  if (!audioUrl || loadFailed) {
     return null;
   }
 
@@ -109,9 +124,13 @@ export default function EntranceMusicPlayer({
         ref={audioRef}
         src={audioUrl}
         loop
-        preload="metadata"
+        preload="auto"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
+        onError={() => {
+          setLoadFailed(true);
+          arenaAudio.setCustomThemeActive(false);
+        }}
         onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime || 0)}
         onLoadedMetadata={() => setDuration(audioRef.current?.duration || 0)}
         onEnded={() => setIsPlaying(false)}

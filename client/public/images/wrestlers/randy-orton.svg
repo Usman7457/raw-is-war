@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" fill="none">
+  <defs>
+    <radialGradient id="bg-ro" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.52"/>
+      <stop offset="60%" stop-color="#111118"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </radialGradient>
+    <linearGradient id="rim-ro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E4E4E7"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="skin-ro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C8A0"/>
+      <stop offset="100%" stop-color="#C6895B"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="380" fill="url(#bg-ro)"/>
+  <path d="M0 70 L320 15 M0 120 L320 65" stroke="#E4E4E7" stroke-opacity="0.12" stroke-width="18"/>
+  <circle cx="160" cy="145" r="112" fill="#10B981" fill-opacity="0.14" stroke="url(#rim-ro)" stroke-width="2" stroke-dasharray="10 6"/>
+  
+    <!-- Apex Predator Trunks/Sleeve Silhouette -->
+    <path d="M50 330 L68 214 Q108 188 160 188 Q212 188 252 214 L270 330 Z" fill="url(#skin-ro)" stroke="#09090D" stroke-width="4.5"/>
+    <path d="M72 226 Q92 260 80 318 M248 226 Q228 260 240 318" stroke="#1E293B" stroke-width="14" stroke-dasharray="8 4" stroke-linecap="round"/>
+    <path d="M116 196 L160 226 L204 196" fill="#09090D" fill-opacity="0.25"/>
+    <rect x="140" y="160" width="40" height="34" rx="10" fill="url(#skin-ro)" stroke="#09090D" stroke-width="4"/>
+    <ellipse cx="160" cy="122" rx="39" ry="46" fill="url(#skin-ro)" stroke="#09090D" stroke-width="4.5"/>
+    <!-- Clean Buzzcut & Stubble -->
+    <path d="M124 94 Q160 74 196 94" stroke="#3F3F46" stroke-width="10" stroke-linecap="round"/>
+    <path d="M134 108 L154 114 M186 108 L166 114" stroke="#09090D" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="145" cy="119" r="3.8" fill="#09090D"/><circle cx="175" cy="119" r="3.8" fill="#09090D"/>
+    <path d="M144 146 L176 146" stroke="#09090D" stroke-width="3.8" stroke-linecap="round"/>
+    <text x="160" y="356" text-anchor="middle" fill="#6EE7B7" font-family="Impact, sans-serif" font-size="24" letter-spacing="3">RANDY ORTON</text>
+  <rect x="0" y="318" width="320" height="62" fill="#050507" fill-opacity="0.88"/>
+  <line x1="22" y1="318" x2="298" y2="318" stroke="url(#rim-ro)" stroke-width="2.5"/>
+</svg>

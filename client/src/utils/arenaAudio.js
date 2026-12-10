@@ -1,32 +1,34 @@
-// Background music controller for RAW IS WAR (active on sitewide pages except Superstar & Main Event pages)
+// Background music controller for RAW IS WAR
+// Plays sitewide Arena Theme ("Burn It To The Ground") across the website,
+// automatically yielding whenever a Superstar or Event page has its own defined track active.
 
 const BACKGROUND_TRACK_FILE = 'Nickelback - Burn It To The Ground (Audio) [youaretube.com].mp3';
 export const BACKGROUND_TRACK_URL = `/audio/${encodeURIComponent(BACKGROUND_TRACK_FILE)}`;
 export const BACKGROUND_TRACK_TITLE = 'Burn It To The Ground';
 
 export function isSuperstarRoute(pathname = '') {
-  return /^\/superstars(\/|$)/i.test(String(pathname || ''));
+  return /^\/superstars\/[^/]+(\/)?$/i.test(String(pathname || ''));
 }
 
 export function isArenaThemeExcluded(pathname = '') {
-  const path = String(pathname || '');
-  return (
-    /^\/superstars(\/|$)/i.test(path) ||
-    /^\/events\/.+/i.test(path) ||
-    /^\/admin(\/|$)/i.test(path)
-  );
+  return /^\/admin(\/|$)/i.test(String(pathname || ''));
 }
 
 class ArenaAudioEngine {
   constructor() {
     this.audio = null;
     this.isPlaying = false;
-    this.suppressed = false;
+    this.routeSuppressed = false;
+    this.customTrackActive = false;
     this.userPaused = false;
     this.volume = 0.45;
     this.listeners = new Set();
     this.unlockAttached = false;
     this.handleGestureUnlock = this.handleGestureUnlock.bind(this);
+  }
+
+  get suppressed() {
+    return this.routeSuppressed || this.customTrackActive;
   }
 
   notify() {
@@ -54,22 +56,25 @@ class ArenaAudioEngine {
   attachUnlockListeners() {
     if (this.unlockAttached || typeof window === 'undefined') return;
     this.unlockAttached = true;
+    window.addEventListener('pointerdown', this.handleGestureUnlock, { passive: true });
     window.addEventListener('click', this.handleGestureUnlock, { passive: true });
+    window.addEventListener('touchend', this.handleGestureUnlock, { passive: true });
     window.addEventListener('keydown', this.handleGestureUnlock, { passive: true });
   }
 
   detachUnlockListeners() {
     if (!this.unlockAttached || typeof window === 'undefined') return;
     this.unlockAttached = false;
+    window.removeEventListener('pointerdown', this.handleGestureUnlock);
     window.removeEventListener('click', this.handleGestureUnlock);
+    window.removeEventListener('touchend', this.handleGestureUnlock);
     window.removeEventListener('keydown', this.handleGestureUnlock);
   }
 
   handleGestureUnlock() {
     if (typeof window === 'undefined') return;
-    // Defer 0ms so SPA <Link> navigation updates window.location.pathname first
     setTimeout(() => {
-      if (this.userPaused || isArenaThemeExcluded(window.location.pathname)) {
+      if (this.userPaused || this.suppressed || isArenaThemeExcluded(window.location.pathname)) {
         this.detachUnlockListeners();
         return;
       }
@@ -83,7 +88,7 @@ class ArenaAudioEngine {
     if (this.audio || typeof Audio === 'undefined') return this.audio;
     const audio = new Audio(BACKGROUND_TRACK_URL);
     audio.loop = true;
-    audio.preload = 'metadata';
+    audio.preload = 'auto';
     audio.volume = this.volume;
 
     audio.addEventListener('play', () => {
@@ -103,11 +108,28 @@ class ArenaAudioEngine {
 
   setRoute(pathname) {
     const blocked = isArenaThemeExcluded(pathname);
-    const changed = blocked !== this.suppressed;
-    this.suppressed = blocked;
-    if (blocked) {
+    const changed = blocked !== this.routeSuppressed;
+    this.routeSuppressed = blocked;
+    if (this.suppressed) {
       this.detachUnlockListeners();
       this.stop({ byUser: false });
+      if (changed) this.notify();
+    } else {
+      if (changed) this.notify();
+      if (!this.userPaused && !this.isPlaying) {
+        this.start();
+      }
+    }
+  }
+
+  setCustomThemeActive(active) {
+    const next = Boolean(active);
+    const changed = next !== this.customTrackActive;
+    this.customTrackActive = next;
+    if (this.suppressed) {
+      this.detachUnlockListeners();
+      this.stop({ byUser: false });
+      if (changed) this.notify();
     } else {
       if (changed) this.notify();
       if (!this.userPaused && !this.isPlaying) {

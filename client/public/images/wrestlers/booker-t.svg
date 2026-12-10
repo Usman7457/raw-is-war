@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" fill="none">
+  <defs>
+    <radialGradient id="bg-bt" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.52"/>
+      <stop offset="60%" stop-color="#111118"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </radialGradient>
+    <linearGradient id="rim-bt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="skin-bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C8A0"/>
+      <stop offset="100%" stop-color="#C6895B"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="380" fill="url(#bg-bt)"/>
+  <path d="M0 70 L320 15 M0 120 L320 65" stroke="#FDE68A" stroke-opacity="0.12" stroke-width="18"/>
+  <circle cx="160" cy="145" r="112" fill="#D97706" fill-opacity="0.14" stroke="url(#rim-bt)" stroke-width="2" stroke-dasharray="10 6"/>
+  
+    <!-- Flame Ring Jacket Collar -->
+    <path d="M54 330 L74 218 Q112 192 160 192 Q208 192 246 218 L266 330 Z" fill="#18181B" stroke="#09090D" stroke-width="4.5"/>
+    <path d="M106 206 L124 318 M214 206 L196 318" stroke="#F59E0B" stroke-width="5"/>
+    <!-- Dreadlocks -->
+    <path d="M102 124 Q94 175 104 206 L124 196 Q118 160 120 124 Z M218 124 Q226 175 216 206 L196 196 Q202 160 200 124 Z" fill="#18181B" stroke="#09090D" stroke-width="4"/>
+    <path d="M110 100 Q120 56 160 56 Q200 56 210 100 Z" fill="#18181B" stroke="#09090D" stroke-width="4"/>
+    <ellipse cx="160" cy="124" rx="40" ry="46" fill="#8D5524" stroke="#09090D" stroke-width="4.5"/>
+    <path d="M138 148 Q160 172 182 148" stroke="#09090D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M136 108 L153 113 M184 108 L167 113" stroke="#09090D" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="145" cy="119" r="4" fill="#09090D"/><circle cx="175" cy="119" r="4" fill="#09090D"/>
+    <!-- Royal Crown Stamp -->
+    <polygon points="132,68 142,46 160,58 178,46 188,68" fill="#FDE68A" stroke="#09090D" stroke-width="3"/>
+    <text x="160" y="356" text-anchor="middle" fill="#FDE68A" font-family="Impact, sans-serif" font-size="24" letter-spacing="3">BOOKER T • 5X</text>
+  <rect x="0" y="318" width="320" height="62" fill="#050507" fill-opacity="0.88"/>
+  <line x1="22" y1="318" x2="298" y2="318" stroke="url(#rim-bt)" stroke-width="2.5"/>
+</svg>

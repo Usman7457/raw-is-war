@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" fill="none">
+  <defs>
+    <radialGradient id="bg-sh" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#16A34A" stop-opacity="0.52"/>
+      <stop offset="60%" stop-color="#111118"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </radialGradient>
+    <linearGradient id="rim-sh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <linearGradient id="skin-sh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C8A0"/>
+      <stop offset="100%" stop-color="#C6895B"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="380" fill="url(#bg-sh)"/>
+  <path d="M0 70 L320 15 M0 120 L320 65" stroke="#F97316" stroke-opacity="0.12" stroke-width="18"/>
+  <circle cx="160" cy="145" r="112" fill="#16A34A" fill-opacity="0.14" stroke="url(#rim-sh)" stroke-width="2" stroke-dasharray="10 6"/>
+  
+    <!-- Celtic Warrior Leather Coat & Cross Pendant -->
+    <path d="M48 330 L68 214 Q110 188 160 188 Q210 188 252 214 L272 330 Z" fill="#14532D" stroke="#09090D" stroke-width="4.5"/>
+    <path d="M160 202 L160 250 M144 222 L176 222" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="160" cy="222" r="10" fill="none" stroke="#FDE68A" stroke-width="3"/>
+    <rect x="138" y="158" width="44" height="36" rx="12" fill="#FFF1E6" stroke="#09090D" stroke-width="4"/>
+    <ellipse cx="160" cy="122" rx="40" ry="46" fill="#FFF1E6" stroke="#09090D" stroke-width="4.5"/>
+    <!-- Fiery Ginger Mohawk & Braided Beard -->
+    <path d="M144 82 L152 44 L168 44 L176 82 Z" fill="#EA580C" stroke="#09090D" stroke-width="3.8"/>
+    <path d="M122 132 Q128 186 160 192 Q192 186 198 132 Q160 144 122 132 Z" fill="#EA580C" stroke="#09090D" stroke-width="3.8"/>
+    <path d="M134 106 L154 113 M186 106 L166 113" stroke="#C2410C" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="145" cy="119" r="3.8" fill="#09090D"/><circle cx="175" cy="119" r="3.8" fill="#09090D"/>
+    <text x="160" y="356" text-anchor="middle" fill="#86EFAC" font-family="Impact, sans-serif" font-size="24" letter-spacing="3.5">SHEAMUS</text>
+  <rect x="0" y="318" width="320" height="62" fill="#050507" fill-opacity="0.88"/>
+  <line x1="22" y1="318" x2="298" y2="318" stroke="url(#rim-sh)" stroke-width="2.5"/>
+</svg>

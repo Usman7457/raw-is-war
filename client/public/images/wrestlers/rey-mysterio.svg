@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" fill="none">
+  <defs>
+    <radialGradient id="bg-rm" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.52"/>
+      <stop offset="60%" stop-color="#111118"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </radialGradient>
+    <linearGradient id="rim-rm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="skin-rm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C8A0"/>
+      <stop offset="100%" stop-color="#C6895B"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="380" fill="url(#bg-rm)"/>
+  <path d="M0 70 L320 15 M0 120 L320 65" stroke="#F59E0B" stroke-opacity="0.12" stroke-width="18"/>
+  <circle cx="160" cy="145" r="112" fill="#2563EB" fill-opacity="0.14" stroke="url(#rim-rm)" stroke-width="2" stroke-dasharray="10 6"/>
+  
+    <!-- Tattooed Cruiserweight Frame -->
+    <path d="M58 330 L78 220 Q114 196 160 196 Q206 196 242 220 L262 330 Z" fill="url(#skin-rm)" stroke="#09090D" stroke-width="4.5"/>
+    <path d="M122 238 Q160 224 198 238" stroke="#18181B" stroke-width="10" stroke-linecap="round"/>
+    <rect x="142" y="166" width="36" height="34" rx="10" fill="url(#skin-rm)" stroke="#09090D" stroke-width="4"/>
+    <!-- Iconic Lucha Libre Blue & Gold Mask -->
+    <ellipse cx="160" cy="122" rx="43" ry="50" fill="#1D4ED8" stroke="#09090D" stroke-width="4.5"/>
+    <path d="M122 104 L160 74 L198 104 L182 128 L160 112 L138 128 Z" fill="#FDE68A" stroke="#09090D" stroke-width="2.5"/>
+    <path d="M160 84 L160 106 M149 95 L171 95" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="143" cy="118" rx="10" ry="7" fill="#FFFFFF" stroke="#09090D" stroke-width="2.2"/>
+    <ellipse cx="177" cy="118" rx="10" ry="7" fill="#FFFFFF" stroke="#09090D" stroke-width="2.2"/>
+    <circle cx="143" cy="118" r="3" fill="#09090D"/><circle cx="177" cy="118" r="3" fill="#09090D"/>
+    <ellipse cx="160" cy="150" rx="18" ry="12" fill="url(#skin-rm)" stroke="#09090D" stroke-width="2.5"/>
+    <text x="160" y="356" text-anchor="middle" fill="#FDE68A" font-family="Impact, sans-serif" font-size="24" letter-spacing="2.8">REY MYSTERIO</text>
+  <rect x="0" y="318" width="320" height="62" fill="#050507" fill-opacity="0.88"/>
+  <line x1="22" y1="318" x2="298" y2="318" stroke="url(#rim-rm)" stroke-width="2.5"/>
+</svg>

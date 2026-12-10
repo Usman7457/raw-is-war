@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" fill="none">
+  <defs>
+    <radialGradient id="bg-jc" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.52"/>
+      <stop offset="60%" stop-color="#111118"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </radialGradient>
+    <linearGradient id="rim-jc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="skin-jc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C8A0"/>
+      <stop offset="100%" stop-color="#C6895B"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="380" fill="url(#bg-jc)"/>
+  <path d="M0 70 L320 15 M0 120 L320 65" stroke="#FDE68A" stroke-opacity="0.12" stroke-width="18"/>
+  <circle cx="160" cy="145" r="112" fill="#EA580C" fill-opacity="0.14" stroke="url(#rim-jc)" stroke-width="2" stroke-dasharray="10 6"/>
+  
+    <!-- Athletic Jersey & Dog Tags -->
+    <path d="M46 330 L66 214 Q108 188 160 188 Q212 188 254 214 L274 330 Z" fill="#EA580C" stroke="#09090D" stroke-width="4.5"/>
+    <path d="M132 194 L160 250 L188 194" stroke="#E4E4E7" stroke-width="3.5" fill="none"/>
+    <rect x="152" y="246" width="16" height="22" rx="3" fill="#D4D4D8" stroke="#09090D" stroke-width="2"/>
+    <rect x="136" y="156" width="48" height="38" rx="12" fill="url(#skin-jc)" stroke="#09090D" stroke-width="4"/>
+    <ellipse cx="160" cy="122" rx="41" ry="44" fill="url(#skin-jc)" stroke="#09090D" stroke-width="4.5"/>
+    <!-- Classic Baseball Cap -->
+    <path d="M116 106 Q116 62 160 62 Q204 62 204 106 Z" fill="#1D4ED8" stroke="#09090D" stroke-width="4"/>
+    <path d="M112 104 Q160 116 216 106 L204 94 Q160 100 118 94 Z" fill="#1E40AF" stroke="#09090D" stroke-width="3.5"/>
+    <path d="M136 116 L154 120 M184 116 L166 120" stroke="#09090D" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="145" cy="126" r="3.8" fill="#09090D"/><circle cx="175" cy="126" r="3.8" fill="#09090D"/>
+    <path d="M142 146 Q160 156 178 146" stroke="#09090D" stroke-width="3.8" stroke-linecap="round"/>
+    <text x="160" y="356" text-anchor="middle" fill="#FDE68A" font-family="Impact, sans-serif" font-size="24" letter-spacing="3">JOHN CENA</text>
+  <rect x="0" y="318" width="320" height="62" fill="#050507" fill-opacity="0.88"/>
+  <line x1="22" y1="318" x2="298" y2="318" stroke="url(#rim-jc)" stroke-width="2.5"/>
+</svg>

@@ -25,13 +25,15 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [audioActive, setAudioActive] = useState(arenaAudio.isPlaying);
+  const [themeSuppressed, setThemeSuppressed] = useState(arenaAudio.suppressed);
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const hideBgMusicToggle = isArenaThemeExcluded(pathname);
+  const hideBgMusicToggle = themeSuppressed || isArenaThemeExcluded(pathname);
 
   useEffect(() => {
-    return arenaAudio.subscribe(({ isPlaying }) => {
+    return arenaAudio.subscribe(({ isPlaying, suppressed }) => {
       setAudioActive(isPlaying);
+      setThemeSuppressed(suppressed);
     });
   }, []);
 

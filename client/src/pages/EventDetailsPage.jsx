@@ -16,36 +16,8 @@ import api, { extractErrorMessage } from '../api/client';
 import SeoMeta from '../components/common/SeoMeta';
 import { LoadingState, ErrorState, EmptyState } from '../components/common/StatusStates';
 import Badge from '../components/common/Badge';
-import EntranceMusicPlayer from '../components/common/EntranceMusicPlayer';
 import { SteelCageGraphic, WrestlingRingGraphic } from '../components/graphics/ArenaGraphics';
 import { formatDate, formatNumber } from '../utils/formatters';
-
-function getEventTheme(event) {
-  if (!event) return null;
-  const posterTheme = String(event.poster_theme || '').toLowerCase();
-  if (posterTheme === 'gold') {
-    return {
-      title: `${event.name} — Championship Gold Broadcast Theme`,
-      audioUrl: '/audio/sovereign-anthem.wav',
-    };
-  }
-  if (posterTheme === 'dark') {
-    return {
-      title: `${event.name} — Dark Arena Broadcast Theme`,
-      audioUrl: '/audio/dark-gong-march.wav',
-    };
-  }
-  if (posterTheme === 'crimson') {
-    return {
-      title: `${event.name} — Crimson Warfare Broadcast Theme`,
-      audioUrl: '/audio/iron-ignition.wav',
-    };
-  }
-  return {
-    title: `${event.name} — Arena Showdown Broadcast Theme`,
-    audioUrl: '/audio/showstopper-groove.wav',
-  };
-}
 
 export default function EventDetailsPage() {
   const { slug } = useParams();
@@ -89,7 +61,6 @@ export default function EventDetailsPage() {
   const hasCageMatch = event.matches?.some((m) =>
     m.match_type.toLowerCase().includes('cage')
   );
-  const eventTheme = getEventTheme(event);
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 py-10 sm:px-6 lg:px-8 xl:px-10">
@@ -184,18 +155,6 @@ export default function EventDetailsPage() {
           </div>
         </div>
       </div>
-
-      {/* EVENT DEFINED THEME PLAYER */}
-      {eventTheme && (
-        <div className="mt-8">
-          <EntranceMusicPlayer
-            title={eventTheme.title}
-            audioUrl={eventTheme.audioUrl}
-            badgeLabel="Main Event Broadcast Theme"
-            autoPlay
-          />
-        </div>
-      )}
 
       {/* HISTORICAL SIGNIFICANCE */}
       {event.historical_significance && (
