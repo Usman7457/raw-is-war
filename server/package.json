@@ -2,7 +2,7 @@
   "name": "raw-is-war-server",
   "version": "1.0.0",
   "description": "RAW IS WAR - Professional Wrestling History & Rivalry Archive Backend API",
-  "main": "src/server.js",
+  "main": "src/app.js",
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
@@ -21,7 +21,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "bcrypt": "^5.1.1",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",

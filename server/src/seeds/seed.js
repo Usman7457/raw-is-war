@@ -1,5 +1,5 @@
 const dotenv = require('dotenv');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const { pool } = require('../config/database');
 
 dotenv.config();

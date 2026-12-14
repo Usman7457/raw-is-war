@@ -37,6 +37,37 @@ const pool = new Pool({
   connectionTimeoutMillis: 10000,
 });
 
+const initializedClients = new WeakSet();
+const originalConnect = pool.connect.bind(pool);
+
+async function ensureClientReady(client) {
+  if (!initializedClients.has(client)) {
+    await client.query('SET search_path TO public');
+    initializedClients.add(client);
+  }
+  return client;
+}
+
+pool.connect = (...args) => {
+  if (typeof args[0] === 'function') {
+    const cb = args[0];
+    return originalConnect((err, client, release) => {
+      if (err || !client) return cb(err, client, release);
+      ensureClientReady(client)
+        .then(() => cb(null, client, release))
+        .catch((readyErr) => cb(readyErr, client, release));
+    });
+  }
+  return originalConnect(...args).then(async (client) => {
+    try {
+      return await ensureClientReady(client);
+    } catch (err) {
+      client.release(err);
+      throw err;
+    }
+  });
+};
+
 pool.on('error', (err) => {
   console.error('Unexpected PostgreSQL pool error:', err.message);
 });
@@ -63,7 +94,14 @@ async function checkDatabaseConnection() {
 
 module.exports = {
   pool,
-  query: (text, params) => pool.query(text, params),
+  query: async (text, params) => {
+    const client = await pool.connect();
+    try {
+      return await client.query(text, params);
+    } finally {
+      client.release();
+    }
+  },
   withTransaction,
   checkDatabaseConnection,
 };
