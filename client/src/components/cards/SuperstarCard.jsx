@@ -25,7 +25,7 @@ export default function SuperstarCard({ superstar }) {
             accentColor={superstar.accent_color}
             alignment={superstar.alignment}
             imageUrl={superstar.image_url}
-            className="h-56 w-full"
+            className="h-[300px] w-full"
           />
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
             <Badge variant={resolvedGender === 'Female' ? 'female' : 'male'}>
@@ -84,11 +84,6 @@ export default function SuperstarCard({ superstar }) {
               {championshipCount === 1 ? 'Championship' : 'Championships'}
             </span>
           </div>
-
-          {/* Short Biography */}
-          <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-zinc-400">
-            {superstar.bio}
-          </p>
         </div>
       </div>
 

@@ -6,15 +6,35 @@ dotenv.config();
 // Preserve PostgreSQL DATE (OID 1082) as 'YYYY-MM-DD' strings without local timezone shift
 types.setTypeParser(1082, (val) => val);
 
+const connectionString = (process.env.DATABASE_URL || '').trim();
+const isLocalConnection =
+  !connectionString ||
+  connectionString.includes('localhost') ||
+  connectionString.includes('127.0.0.1');
+
+const useSsl =
+  process.env.DB_SSL === 'true' ||
+  (!isLocalConnection && process.env.DB_SSL !== 'false');
+
+const poolConfig = connectionString
+  ? {
+      connectionString,
+      ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+    }
+  : {
+      host: process.env.DB_HOST || 'localhost',
+      port: Number(process.env.DB_PORT) || 5432,
+      database: process.env.DB_NAME || 'raw-is-war',
+      user: process.env.DB_USER || 'postgres',
+      password: process.env.DB_PASSWORD || '',
+      ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+    };
+
 const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: Number(process.env.DB_PORT) || 5432,
-  database: process.env.DB_NAME || 'raw-is-war',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || '',
-  max: 20,
+  ...poolConfig,
+  max: process.env.VERCEL ? 5 : 20,
   idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000,
+  connectionTimeoutMillis: 10000,
 });
 
 pool.on('error', (err) => {

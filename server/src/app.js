@@ -51,15 +51,29 @@ app.use(
   })
 );
 
-const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
+const defaultOrigins = [
+  'http://localhost:5173',
+  'https://raw-is-war-fe.vercel.app',
+  'https://rawiswar.com',
+  'https://www.rawiswar.com',
+];
+const envOrigins = (process.env.CORS_ORIGIN || '')
   .split(',')
   .map((o) => o.trim())
   .filter(Boolean);
+const allowedOrigins = Array.from(new Set([...defaultOrigins, ...envOrigins]));
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (allowedOrigins.includes('*') || allowedOrigins.includes(origin)) return true;
+  if (/^https:\/\/raw-is-war-[a-z0-9-]+\.vercel\.app$/i.test(origin)) return true;
+  return false;
+}
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (isAllowedOrigin(origin)) {
         return callback(null, true);
       }
       const err = new Error('Origin not allowed by CORS policy.');
@@ -96,6 +110,14 @@ app.use(
 app.get('/sitemap.xml', archiveController.getSitemapXml);
 app.get('/api/sitemap.xml', archiveController.getSitemapXml);
 app.get('/robots.txt', archiveController.getRobotsTxt);
+
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    service: 'raw-is-war-api',
+    health: '/api/health',
+  });
+});
 
 app.get('/api/health', async (req, res) => {
   try {

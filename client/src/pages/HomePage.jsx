@@ -303,14 +303,14 @@ export default function HomePage() {
                 className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-arena-charcoal/90 transition duration-300 hover:-translate-y-1 hover:border-red-600/70 hover:shadow-crimson"
               >
                 <div>
-                  <div className="relative h-56 overflow-hidden bg-arena-obsidian">
+                  <div className="relative h-[300px] overflow-hidden bg-arena-obsidian">
                     {wrestler.image_url ? (
                       <img
                         src={wrestler.image_url}
                         alt={wrestler.name}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <SuperstarCardArt
@@ -343,9 +343,6 @@ export default function HomePage() {
                     <h3 className="mt-1 font-arena text-2xl tracking-wider text-white group-hover:text-amber-300">
                       {wrestler.name}
                     </h3>
-                    <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-zinc-400">
-                      {wrestler.bio}
-                    </p>
                   </div>
                 </div>
 

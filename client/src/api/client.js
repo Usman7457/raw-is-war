@@ -1,7 +1,11 @@
 import axios from 'axios';
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const rawBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').trim();
+const API_BASE_URL = rawBaseUrl
+  ? rawBaseUrl.replace(/\/+$/, '')
+  : import.meta.env.DEV
+    ? 'http://localhost:5000/api'
+    : '/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -35,6 +39,9 @@ api.interceptors.response.use(
 export function extractErrorMessage(err, fallback = 'An unexpected error occurred.') {
   if (err?.response?.data?.errors?.length) {
     return err.response.data.errors.map((e) => e.message).join(' ');
+  }
+  if (!err?.response) {
+    return `Unable to reach the RAW IS WAR API server (${API_BASE_URL}). Verify the backend is deployed and VITE_API_BASE_URL is configured.`;
   }
   return err?.response?.data?.message || err?.message || fallback;
 }
