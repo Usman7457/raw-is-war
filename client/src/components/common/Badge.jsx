@@ -7,6 +7,8 @@ export default function Badge({ children, variant = 'default', className = '' })
     heel: 'border-red-700/70 bg-red-950/70 text-red-300',
     tweener: 'border-amber-600/60 bg-amber-950/50 text-amber-300',
     retired: 'border-zinc-700 bg-zinc-800/70 text-zinc-400',
+    male: 'border-sky-600/60 bg-sky-950/55 text-sky-300',
+    female: 'border-pink-600/60 bg-pink-950/55 text-pink-300',
   };
 
   return (

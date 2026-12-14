@@ -32,6 +32,8 @@ async function getHomeData(req, res, next) {
       query(`
         SELECT
           (SELECT COUNT(*)::int FROM superstars WHERE is_published = TRUE AND verification_status = 'verified') AS superstars_count,
+          (SELECT COUNT(*)::int FROM superstars WHERE is_published = TRUE AND verification_status = 'verified' AND gender = 'Male') AS male_superstars_count,
+          (SELECT COUNT(*)::int FROM superstars WHERE is_published = TRUE AND verification_status = 'verified' AND gender = 'Female') AS female_superstars_count,
           (SELECT COUNT(*)::int FROM rivalries WHERE is_published = TRUE AND verification_status = 'verified') AS rivalries_count,
           (SELECT COUNT(*)::int FROM events WHERE is_published = TRUE AND verification_status = 'verified') AS events_count,
           (SELECT COUNT(*)::int FROM championships WHERE is_published = TRUE AND verification_status = 'verified') AS championships_count,
@@ -163,6 +165,8 @@ async function getAboutData(req, res, next) {
       query(`
         SELECT
           (SELECT COUNT(*)::int FROM superstars WHERE is_published = TRUE AND verification_status = 'verified') AS superstars_count,
+          (SELECT COUNT(*)::int FROM superstars WHERE is_published = TRUE AND verification_status = 'verified' AND gender = 'Male') AS male_superstars_count,
+          (SELECT COUNT(*)::int FROM superstars WHERE is_published = TRUE AND verification_status = 'verified' AND gender = 'Female') AS female_superstars_count,
           (SELECT COUNT(*)::int FROM rivalries WHERE is_published = TRUE AND verification_status = 'verified') AS rivalries_count,
           (SELECT COUNT(*)::int FROM events WHERE is_published = TRUE AND verification_status = 'verified') AS events_count,
           (SELECT COUNT(*)::int FROM championships WHERE is_published = TRUE AND verification_status = 'verified') AS championships_count,
@@ -228,7 +232,7 @@ async function globalSearch(req, res, next) {
     const fetchSuperstars =
       type === 'all' || type === 'superstars'
         ? query(
-            `SELECT s.id, s.slug, s.name, s.moniker, s.alignment, s.status, s.division,
+            `SELECT s.id, s.slug, s.name, s.moniker, s.alignment, s.status, s.division, s.gender,
                     s.finisher, s.archetype, s.accent_color, s.image_url, s.career_period, e.name AS era_name
              FROM superstars s
              LEFT JOIN eras e ON e.id = s.era_id
@@ -315,6 +319,8 @@ async function getAdminStats(req, res, next) {
     const { rows } = await query(`
       SELECT
         (SELECT COUNT(*)::int FROM superstars) AS superstars,
+        (SELECT COUNT(*)::int FROM superstars WHERE gender = 'Male') AS male_superstars,
+        (SELECT COUNT(*)::int FROM superstars WHERE gender = 'Female') AS female_superstars,
         (SELECT COUNT(*)::int FROM rivalries) AS rivalries,
         (SELECT COUNT(*)::int FROM events) AS events,
         (SELECT COUNT(*)::int FROM matches) AS matches,

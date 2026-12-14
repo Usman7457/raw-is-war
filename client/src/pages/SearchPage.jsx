@@ -144,8 +144,13 @@ export default function SearchPage() {
                     to={`/superstars/${s.slug}`}
                     className="rounded-xl border border-zinc-800 bg-arena-charcoal/80 p-4 transition hover:border-red-600/70"
                   >
-                    <div className="flex items-center justify-between">
-                      <Badge variant="crimson">{s.alignment}</Badge>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <Badge variant={s.gender === 'Female' || s.division === "Women's" ? 'female' : 'male'}>
+                          {s.gender === 'Female' || s.division === "Women's" ? 'Female' : 'Male'}
+                        </Badge>
+                        <Badge variant="crimson">{s.alignment}</Badge>
+                      </div>
                       <span className="text-xs text-zinc-400">{s.division}</span>
                     </div>
                     <h3 className="mt-2 font-arena text-2xl text-white">{s.name}</h3>

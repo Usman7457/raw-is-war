@@ -263,12 +263,26 @@ export default function HomePage() {
               FEATURED SUPERSTARS
             </h2>
           </div>
-          <Link
-            to="/superstars"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-400 transition hover:text-red-300"
-          >
-            Browse Full Roster <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/superstars?gender=Male"
+              className="rounded-lg border border-sky-600/50 bg-sky-950/35 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-sky-300 transition hover:bg-sky-900/50"
+            >
+              Men&apos;s Roster{stats.male_superstars_count ? ` (${stats.male_superstars_count})` : ''}
+            </Link>
+            <Link
+              to="/superstars?gender=Female"
+              className="rounded-lg border border-pink-600/50 bg-pink-950/35 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-pink-300 transition hover:bg-pink-900/50"
+            >
+              Women&apos;s Roster{stats.female_superstars_count ? ` (${stats.female_superstars_count})` : ''}
+            </Link>
+            <Link
+              to="/superstars"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-400 transition hover:text-red-300"
+            >
+              Browse Full Roster <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
 
         {featuredSuperstars.length === 0 ? (
@@ -308,6 +322,15 @@ export default function HomePage() {
                       />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-arena-charcoal via-transparent to-transparent" />
+                    <span
+                      className={`absolute left-3 top-3 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                        wrestler.gender === 'Female' || wrestler.division === "Women's"
+                          ? 'border-pink-500/60 bg-pink-950/80 text-pink-200'
+                          : 'border-sky-500/60 bg-sky-950/80 text-sky-200'
+                      }`}
+                    >
+                      {wrestler.gender === 'Female' || wrestler.division === "Women's" ? 'Female' : 'Male'}
+                    </span>
                     <span className="absolute right-3 top-3 rounded-full border border-zinc-700/80 bg-black/75 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
                       {wrestler.career_period || `${wrestler.debut_year}–Present`}
                     </span>

@@ -143,6 +143,9 @@ export default function SuperstarProfilePage() {
                 >
                   {superstar.alignment}
                 </Badge>
+                <Badge variant={superstar.gender === 'Female' || superstar.division === "Women's" ? 'female' : 'male'}>
+                  {superstar.gender === 'Female' || superstar.division === "Women's" ? "Female • Women's Division" : "Male • Men's Division"}
+                </Badge>
                 <Badge variant="gold">{superstar.status}</Badge>
                 <Badge>{superstar.division}</Badge>
                 {superstar.era_name && <Badge variant="crimson">{superstar.era_name}</Badge>}
@@ -250,7 +253,11 @@ export default function SuperstarProfilePage() {
         <EntranceMusicPlayer
           title={superstar.entrance_theme_title}
           audioUrl={superstar.entrance_theme_url}
-          badgeLabel="Superstar Entrance Theme"
+          badgeLabel={
+            superstar.gender === 'Female' || superstar.division === "Women's"
+              ? "Women's Division Entrance Theme"
+              : "Men's Division Entrance Theme"
+          }
           autoPlay
         />
 

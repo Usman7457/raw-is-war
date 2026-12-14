@@ -4,7 +4,7 @@ const { parsePagination, buildPaginationMeta } = require('../utils/pagination');
 
 async function getSuperstars(queryParams) {
   const { page, limit, offset } = parsePagination(queryParams, 9, 100);
-  const { search, era, alignment, status, division, achievements, featured, sort, includeUnverified } = queryParams;
+  const { search, era, alignment, status, division, gender, achievements, featured, sort, includeUnverified } = queryParams;
 
   const conditions = [];
   if (!includeUnverified) {
@@ -38,6 +38,10 @@ async function getSuperstars(queryParams) {
     params.push(division);
     conditions.push(`s.division = $${params.length}`);
   }
+  if (gender && gender !== 'all') {
+    params.push(gender);
+    conditions.push(`LOWER(s.gender) = LOWER($${params.length})`);
+  }
   if (featured === 'true') {
     conditions.push('s.featured = TRUE');
   } else if (featured === 'false') {
@@ -63,14 +67,34 @@ async function getSuperstars(queryParams) {
   }
 
   const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+  const shouldInterleaveDivisions = !sort && (!gender || gender === 'all');
   let orderClause = 'ORDER BY s.featured DESC, s.wins DESC, s.name ASC';
-  if (sort === 'name') orderClause = 'ORDER BY s.name ASC';
+  if (shouldInterleaveDivisions) {
+    orderClause = `ORDER BY (
+      CASE
+        WHEN COALESCE(s.gender, 'Male') = 'Female'
+          THEN (ROW_NUMBER() OVER (PARTITION BY COALESCE(s.gender, 'Male') ORDER BY s.featured DESC, s.wins DESC, s.name ASC)) * 4 - 2
+        ELSE ROW_NUMBER() OVER (PARTITION BY COALESCE(s.gender, 'Male') ORDER BY s.featured DESC, s.wins DESC, s.name ASC)
+      END
+    ) ASC, s.featured DESC, s.wins DESC, s.name ASC`;
+  } else if (sort === 'name') orderClause = 'ORDER BY s.name ASC';
   else if (sort === 'debut') orderClause = 'ORDER BY s.debut_year ASC, s.name ASC';
   else if (sort === 'wins') orderClause = 'ORDER BY s.wins DESC, s.name ASC';
 
   const countRes = await query(
     `SELECT COUNT(*)::int AS total FROM superstars s LEFT JOIN eras e ON e.id = s.era_id ${whereClause}`,
     params
+  );
+
+  const scopeWhere = includeUnverified
+    ? ''
+    : `WHERE is_published = TRUE AND verification_status = 'verified'`;
+  const divisionCountsRes = await query(
+    `SELECT
+       COUNT(*)::int AS all_count,
+       COUNT(*) FILTER (WHERE COALESCE(gender, 'Male') = 'Male')::int AS male_count,
+       COUNT(*) FILTER (WHERE gender = 'Female')::int AS female_count
+     FROM superstars ${scopeWhere}`
   );
 
   const dataParams = [...params, limit, offset];
@@ -86,8 +110,15 @@ async function getSuperstars(queryParams) {
     dataParams
   );
 
+  const divRow = divisionCountsRes.rows[0] || { all_count: 0, male_count: 0, female_count: 0 };
+
   return {
     data: rows,
+    counts: {
+      all: divRow.all_count,
+      male: divRow.male_count,
+      female: divRow.female_count,
+    },
     pagination: buildPaginationMeta(page, limit, countRes.rows[0].total),
   };
 }
@@ -245,6 +276,7 @@ async function createSuperstarRecord(payload) {
     alignment = 'Face',
     status = 'Active',
     division = 'Heavyweight',
+    gender = 'Male',
     era_id = null,
     debut_year = 2000,
     career_period = '',
@@ -293,18 +325,19 @@ async function createSuperstarRecord(payload) {
   return withTransaction(async (client) => {
     const { rows } = await client.query(
       `INSERT INTO superstars
-        (slug, name, full_name, moniker, career_period, height, weight_lbs, hometown, alignment, status, division,
+        (slug, name, full_name, moniker, career_period, height, weight_lbs, hometown, alignment, status, division, gender,
          era_id, debut_year, debut_date, last_match_date, wrestling_style, nationality, banner_image_url,
          early_career, pro_debut, career_highlights, major_achievements, retirement_status,
          entrance_theme_title, entrance_theme_url,
          bio, finisher, signature_moves, wins, losses, draws, accent_color, archetype, image_url, featured,
          source_references, verification_status, is_published)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,$34,$35,$36,$37,$38)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,$34,$35,$36,$37,$38,$39)
        RETURNING *`,
       [
         slug, name.trim(), full_name.trim() || name.trim(), moniker.trim(),
         career_period.trim() || `${Number(debut_year)}–Present`, height.trim(), Number(weight_lbs),
-        hometown.trim(), alignment, status, division.trim(), era_id ? Number(era_id) : null,
+        hometown.trim(), alignment, status, division.trim(), gender === 'Female' ? 'Female' : 'Male',
+        era_id ? Number(era_id) : null,
         Number(debut_year), debut_date || `${Number(debut_year)}-01-01`, last_match_date || null,
         wrestling_style.trim(), nationality ? nationality.trim() : null, banner_image_url || null,
         early_career.trim(), pro_debut.trim(), career_highlights.trim(), major_achievements.trim(),
@@ -366,18 +399,25 @@ async function updateSuperstarRecord(id, body) {
       ? Boolean(body.is_published)
       : current.is_published;
 
+  const nextGender =
+    body.gender !== undefined
+      ? body.gender === 'Female'
+        ? 'Female'
+        : 'Male'
+      : current.gender || 'Male';
+
   const { rows } = await query(
     `UPDATE superstars SET
       slug = $1, name = $2, full_name = $3, moniker = $4, height = $5, weight_lbs = $6,
-      hometown = $7, alignment = $8, status = $9, division = $10, era_id = $11, debut_year = $12,
-      bio = $13, finisher = $14, signature_moves = $15, wins = $16, losses = $17, draws = $18,
-      accent_color = $19, archetype = $20, image_url = $21, featured = $22, career_period = $23,
-      wrestling_style = $24, nationality = $25, debut_date = $26, last_match_date = $27,
-      banner_image_url = $28, early_career = $29, pro_debut = $30, career_highlights = $31,
-      major_achievements = $32, retirement_status = $33, entrance_theme_title = $34,
-      entrance_theme_url = $35, source_references = $36, verification_status = $37, is_published = $38,
+      hometown = $7, alignment = $8, status = $9, division = $10, gender = $11, era_id = $12, debut_year = $13,
+      bio = $14, finisher = $15, signature_moves = $16, wins = $17, losses = $18, draws = $19,
+      accent_color = $20, archetype = $21, image_url = $22, featured = $23, career_period = $24,
+      wrestling_style = $25, nationality = $26, debut_date = $27, last_match_date = $28,
+      banner_image_url = $29, early_career = $30, pro_debut = $31, career_highlights = $32,
+      major_achievements = $33, retirement_status = $34, entrance_theme_title = $35,
+      entrance_theme_url = $36, source_references = $37, verification_status = $38, is_published = $39,
       updated_at = CURRENT_TIMESTAMP
-     WHERE id = $39
+     WHERE id = $40
      RETURNING *`,
     [
       nextSlug, nextName,
@@ -389,6 +429,7 @@ async function updateSuperstarRecord(id, body) {
       body.alignment !== undefined ? body.alignment : current.alignment,
       body.status !== undefined ? body.status : current.status,
       body.division !== undefined ? body.division.trim() : current.division,
+      nextGender,
       body.era_id !== undefined ? (body.era_id ? Number(body.era_id) : null) : current.era_id,
       body.debut_year !== undefined ? Number(body.debut_year) : current.debut_year,
       body.bio !== undefined ? body.bio.trim() : current.bio,

@@ -368,6 +368,23 @@ export default function AdminFormsModal({
                   </select>
                 </div>
                 <div>
+                  <label className={labelClass}>Division / Gender</label>
+                  <select
+                    className={inputClass}
+                    value={formState.gender || 'Male'}
+                    onChange={(e) =>
+                      setFormState({
+                        ...formState,
+                        gender: e.target.value,
+                        division: e.target.value === 'Female' ? "Women's" : formState.division === "Women's" ? 'Heavyweight' : formState.division,
+                      })
+                    }
+                  >
+                    <option value="Male">Male Division</option>
+                    <option value="Female">Female Division</option>
+                  </select>
+                </div>
+                <div>
                   <label className={labelClass}>Career Debut Date</label>
                   <input
                     type="date"
@@ -437,6 +454,7 @@ export default function AdminFormsModal({
                   label="Profile Image"
                   value={formState.image_url}
                   entityType="superstar"
+                  gender={formState.gender || 'Male'}
                   onChange={(url) => setFormState({ ...formState, image_url: url })}
                   onMediaCreated={onRefreshMedia}
                 />
@@ -444,6 +462,7 @@ export default function AdminFormsModal({
                   label="Cover / Banner Image"
                   value={formState.banner_image_url}
                   entityType="superstar"
+                  gender={formState.gender || 'Male'}
                   onChange={(url) => setFormState({ ...formState, banner_image_url: url })}
                   onMediaCreated={onRefreshMedia}
                 />
@@ -1250,6 +1269,19 @@ export default function AdminFormsModal({
                     <option value="story">Article</option>
                   </select>
                 </div>
+                {!editingId && formState.entity_type === 'superstar' && (
+                  <div className="sm:col-span-2">
+                    <label className={labelClass}>Superstar Division Folder</label>
+                    <select
+                      className={inputClass}
+                      value={formState.gender || 'Male'}
+                      onChange={(e) => setFormState({ ...formState, gender: e.target.value })}
+                    >
+                      <option value="Male">Male Division (/uploads/male/)</option>
+                      <option value="Female">Female Division (/uploads/female/)</option>
+                    </select>
+                  </div>
+                )}
               </div>
 
               <div>

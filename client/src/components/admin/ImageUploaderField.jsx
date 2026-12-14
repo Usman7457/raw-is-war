@@ -7,6 +7,7 @@ export default function ImageUploaderField({
   value,
   onChange,
   entityType = 'general',
+  gender = '',
   onMediaCreated,
 }) {
   const [uploading, setUploading] = useState(false);
@@ -23,6 +24,9 @@ export default function ImageUploaderField({
       formData.append('title', `${label} (${file.name})`);
       formData.append('alt_text', label);
       formData.append('entity_type', entityType);
+      if (entityType === 'superstar' && gender) {
+        formData.append('gender', gender);
+      }
       formData.append('is_licensed', 'true');
       formData.append('license_notes', 'Uploaded via RAW IS WAR Admin Control Room');
       formData.append('file', file);

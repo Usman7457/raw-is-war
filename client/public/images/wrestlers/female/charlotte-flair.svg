@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" fill="none">
+  <defs>
+    <radialGradient id="bg-chf" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.52"/>
+      <stop offset="60%" stop-color="#111118"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </radialGradient>
+    <linearGradient id="rim-chf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+    <linearGradient id="skin-chf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE0C8"/>
+      <stop offset="100%" stop-color="#DBA67C"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="380" fill="url(#bg-chf)"/>
+  <path d="M0 70 L320 15 M0 120 L320 65" stroke="#FDE68A" stroke-opacity="0.12" stroke-width="18"/>
+  <circle cx="160" cy="145" r="112" fill="#D4AF37" fill-opacity="0.15" stroke="url(#rim-chf)" stroke-width="2" stroke-dasharray="10 6"/>
+  <path d="M106 106 Q98 188 114 224 L206 224 Q222 188 214 106 Z" fill="#FACC15" stroke="#09090D" stroke-width="4"/>
+  <path d="M68 330 L86 218 Q116 196 160 196 Q204 196 234 218 L252 330 Z" fill="#1E3A8A" stroke="#09090D" stroke-width="4.5"/>
+  <path d="M116 196 L160 278 L204 196" stroke="#D4AF37" stroke-width="4.5" stroke-linejoin="round" fill="none"/>
+  <rect x="138" y="156" width="44" height="36" rx="12" fill="url(#skin-chf)" stroke="#09090D" stroke-width="4"/>
+  <ellipse cx="160" cy="122" rx="35" ry="43" fill="url(#skin-chf)" stroke="#09090D" stroke-width="4.5"/>
+  
+  <path d="M118 106 Q160 72 202 106 Q160 88 118 106 Z" fill="#FACC15" stroke="#09090D" stroke-width="3.8"/>
+  <circle cx="145" cy="120" r="3.8" fill="#09090D"/>
+  <circle cx="175" cy="120" r="3.8" fill="#09090D"/>
+  <path d="M134 107 L154 112 M186 107 L166 112" stroke="#09090D" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M146 146 Q160 155 174 146" stroke="#BE185D" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="132,74 144,48 160,62 176,48 188,74" fill="#FDE68A" stroke="#09090D" stroke-width="3"/>
+  <rect x="0" y="318" width="320" height="62" fill="#050507" fill-opacity="0.9"/>
+  <line x1="22" y1="318" x2="298" y2="318" stroke="url(#rim-chf)" stroke-width="2.5"/>
+  <text x="160" y="356" text-anchor="middle" fill="#FDE68A" font-family="Impact, sans-serif" font-size="22" letter-spacing="2.8">CHARLOTTE FLAIR</text>
+</svg>

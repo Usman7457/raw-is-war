@@ -12,6 +12,8 @@ export default function SuperstarCard({ superstar }) {
         : 'tweener';
 
   const championshipCount = Number(superstar.total_reigns || 0);
+  const resolvedGender =
+    superstar.gender || (superstar.division === "Women's" ? 'Female' : 'Male');
 
   return (
     <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-arena-charcoal/90 transition duration-300 hover:-translate-y-1 hover:border-red-600/70 hover:shadow-crimson">
@@ -26,6 +28,9 @@ export default function SuperstarCard({ superstar }) {
             className="h-56 w-full"
           />
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+            <Badge variant={resolvedGender === 'Female' ? 'female' : 'male'}>
+              {resolvedGender === 'Female' ? 'Female' : 'Male'}
+            </Badge>
             <Badge variant={alignmentVariant}>{superstar.alignment}</Badge>
             <Badge
               variant={

@@ -15,12 +15,14 @@ export default function SuperstarsPage() {
   const [superstars, setSuperstars] = useState([]);
   const [featuredWrestlers, setFeaturedWrestlers] = useState([]);
   const [eras, setEras] = useState([]);
+  const [divisionCounts, setDivisionCounts] = useState(null);
   const [pagination, setPagination] = useState(null);
   const [loading, setLoading] = useState(true);
   const [featuredLoading, setFeaturedLoading] = useState(true);
   const [error, setError] = useState('');
 
   const [searchInput, setSearchInput] = useState(searchParams.get('search') || '');
+  const gender = searchParams.get('gender') || 'all';
   const era = searchParams.get('era') || 'all';
   const achievements = searchParams.get('achievements') || 'all';
   const status = searchParams.get('status') || 'all';
@@ -46,21 +48,23 @@ export default function SuperstarsPage() {
       const res = await api.get('/superstars', {
         params: {
           page,
-          limit: 6,
+          limit: 12,
           search: searchParams.get('search') || undefined,
+          gender: gender !== 'all' ? gender : undefined,
           era: era !== 'all' ? era : undefined,
           achievements: achievements !== 'all' ? achievements : undefined,
           status: status !== 'all' ? status : undefined,
         },
       });
       setSuperstars(res.data.data || []);
+      setDivisionCounts(res.data.counts || null);
       setPagination(res.data.pagination);
     } catch (err) {
       setError(extractErrorMessage(err, 'Failed to load superstars roster.'));
     } finally {
       setLoading(false);
     }
-  }, [page, era, achievements, status, searchParams]);
+  }, [page, gender, era, achievements, status, searchParams]);
 
   useEffect(() => {
     fetchSuperstars();
@@ -162,6 +166,60 @@ export default function SuperstarsPage() {
 
       {/* Search & Multi-Filter Toolbar */}
       <div className="mt-8 rounded-2xl border border-zinc-800 bg-arena-charcoal/80 p-4">
+        {/* Male / Female Roster Division Tabs */}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by superstar gender division">
+            {[
+              {
+                value: 'all',
+                label: 'All Superstars (Mixed)',
+                count: divisionCounts?.all,
+              },
+              {
+                value: 'Male',
+                label: 'Male Superstars',
+                count: divisionCounts?.male,
+              },
+              {
+                value: 'Female',
+                label: 'Female Superstars',
+                count: divisionCounts?.female,
+              },
+            ].map((tab) => {
+              const active = gender.toLowerCase() === tab.value.toLowerCase();
+              return (
+                <button
+                  key={tab.value}
+                  type="button"
+                  onClick={() => updateFilter('gender', tab.value)}
+                  className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold uppercase tracking-wider transition ${
+                    active
+                      ? tab.value === 'Female'
+                        ? 'border-pink-500/80 bg-pink-600/25 text-pink-200'
+                        : tab.value === 'Male'
+                          ? 'border-sky-500/80 bg-sky-600/25 text-sky-200'
+                          : 'border-red-600 bg-red-600 text-white shadow-crimson'
+                      : 'border-zinc-700 bg-arena-black text-zinc-400 hover:border-zinc-500 hover:text-white'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  {typeof tab.count === 'number' && (
+                    <span className="rounded-full bg-black/35 px-2 py-0.5 text-[10px]">
+                      {tab.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          {pagination && (
+            <p className="text-xs font-semibold text-zinc-400">
+              Showing <span className="text-white">{superstars.length}</span> of{' '}
+              <span className="text-amber-300">{pagination.total}</span> Superstars
+            </p>
+          )}
+        </div>
+
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <form onSubmit={handleSearchSubmit} className="relative flex gap-2 md:col-span-4">
             <div className="relative flex-1">

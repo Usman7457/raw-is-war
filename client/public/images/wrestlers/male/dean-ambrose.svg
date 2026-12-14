@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" fill="none">
+  <defs>
+    <radialGradient id="bg-dam" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#52525B" stop-opacity="0.52"/>
+      <stop offset="60%" stop-color="#111118"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </radialGradient>
+    <linearGradient id="rim-dam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCA5A5"/>
+      <stop offset="100%" stop-color="#52525B"/>
+    </linearGradient>
+    <linearGradient id="skin-dam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C8A0"/>
+      <stop offset="100%" stop-color="#C6895B"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="380" fill="url(#bg-dam)"/>
+  <path d="M0 70 L320 15 M0 120 L320 65" stroke="#FCA5A5" stroke-opacity="0.12" stroke-width="18"/>
+  <circle cx="160" cy="145" r="112" fill="#52525B" fill-opacity="0.15" stroke="url(#rim-dam)" stroke-width="2" stroke-dasharray="10 6"/>
+  
+  <path d="M48 330 L68 214 Q110 186 160 186 Q210 186 252 214 L272 330 Z" fill="#18181B" stroke="#09090D" stroke-width="4.5"/>
+  <path d="M116 196 L160 278 L204 196" stroke="#DC2626" stroke-width="4.5" stroke-linejoin="round" fill="none"/>
+  <rect x="138" y="156" width="44" height="36" rx="12" fill="url(#skin-dam)" stroke="#09090D" stroke-width="4"/>
+  <ellipse cx="160" cy="122" rx="40" ry="46" fill="url(#skin-dam)" stroke="#09090D" stroke-width="4.5"/>
+  <path d="M126 138 Q160 174 194 138" stroke="#09090D" stroke-opacity="0.28" stroke-width="7" stroke-linecap="round"/>
+  <path d="M118 110 L110 70 L136 80 L158 54 L182 78 L208 66 L202 112 Q160 92 118 110 Z" fill="#451A03" stroke="#09090D" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="145" cy="120" r="3.8" fill="#09090D"/>
+  <circle cx="175" cy="120" r="3.8" fill="#09090D"/>
+  <path d="M134 107 L154 112 M186 107 L166 112" stroke="#09090D" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M146 146 Q160 150 174 146" stroke="#09090D" stroke-width="3.5" stroke-linecap="round"/>
+  
+  <rect x="0" y="318" width="320" height="62" fill="#050507" fill-opacity="0.9"/>
+  <line x1="22" y1="318" x2="298" y2="318" stroke="url(#rim-dam)" stroke-width="2.5"/>
+  <text x="160" y="356" text-anchor="middle" fill="#FCA5A5" font-family="Impact, sans-serif" font-size="22" letter-spacing="2.8">DEAN AMBROSE</text>
+</svg>

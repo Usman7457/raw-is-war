@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Plus,
@@ -18,6 +18,7 @@ import {
   Image as ImageIcon,
   Award,
   Clock,
+  Search,
 } from 'lucide-react';
 import api, { extractErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -25,6 +26,8 @@ import SeoMeta from '../components/common/SeoMeta';
 import Badge from '../components/common/Badge';
 import { LoadingState, ErrorState } from '../components/common/StatusStates';
 import AdminFormsModal from '../components/admin/AdminFormsModal';
+import MaleSuperstarsSection from '../components/admin/superstars/male/MaleSuperstarsSection';
+import FemaleSuperstarsSection from '../components/admin/superstars/female/FemaleSuperstarsSection';
 import { formatDate } from '../utils/formatters';
 
 export default function AdminDashboardPage() {
@@ -43,6 +46,8 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
+  const [superstarDivisionView, setSuperstarDivisionView] = useState('split');
+  const [superstarSearch, setSuperstarSearch] = useState('');
 
   // Modal state
   const [modalMode, setModalMode] = useState(null);
@@ -114,7 +119,8 @@ export default function AdminDashboardPage() {
   };
 
   // --- Open Modal Helpers ---
-  const openSuperstarModal = (item = null) => {
+  const openSuperstarModal = (item = null, defaultGender = 'Male') => {
+    const resolvedDefaultGender = defaultGender === 'Female' ? 'Female' : 'Male';
     setEditingId(item ? item.id : null);
     setFormState(
       item
@@ -125,6 +131,7 @@ export default function AdminDashboardPage() {
             wrestling_style: item.wrestling_style || 'All-Rounder',
             nationality: item.nationality || '',
             alignment: item.alignment,
+            gender: item.gender || (item.division === "Women's" ? 'Female' : 'Male'),
             status: item.status,
             era_id: item.era_id || '',
             debut_date: item.debut_date ? String(item.debut_date).slice(0, 10) : '',
@@ -150,6 +157,8 @@ export default function AdminDashboardPage() {
             wrestling_style: 'Brawler / Striker',
             nationality: 'American',
             alignment: 'Face',
+            gender: resolvedDefaultGender,
+            division: resolvedDefaultGender === 'Female' ? "Women's" : 'Heavyweight',
             status: 'Active',
             era_id: eras[0]?.id || '',
             debut_date: '2020-01-15',
@@ -424,6 +433,7 @@ export default function AdminDashboardPage() {
             title: '',
             alt_text: '',
             entity_type: 'general',
+            gender: 'Male',
             license_notes: 'Original or authorized RAW IS WAR archive media',
             is_licensed: true,
             file: null,
@@ -599,6 +609,9 @@ export default function AdminDashboardPage() {
           fd.append('title', formState.title);
           fd.append('alt_text', formState.alt_text || '');
           fd.append('entity_type', formState.entity_type || 'general');
+          if ((formState.entity_type || 'general') === 'superstar') {
+            fd.append('gender', formState.gender || 'Male');
+          }
           fd.append('license_notes', formState.license_notes || '');
           fd.append('is_licensed', String(Boolean(formState.is_licensed)));
           fd.append('file', formState.file);
@@ -687,6 +700,28 @@ export default function AdminDashboardPage() {
       showToast(extractErrorMessage(err, 'Failed to update message.'));
     }
   };
+
+  const filteredSuperstars = useMemo(() => {
+    const q = superstarSearch.trim().toLowerCase();
+    if (!q) return superstars;
+    return superstars.filter(
+      (s) =>
+        s.name?.toLowerCase().includes(q) ||
+        s.full_name?.toLowerCase().includes(q) ||
+        s.moniker?.toLowerCase().includes(q) ||
+        s.finisher?.toLowerCase().includes(q)
+    );
+  }, [superstars, superstarSearch]);
+
+  const maleSuperstars = useMemo(
+    () => filteredSuperstars.filter((s) => (s.gender || (s.division === "Women's" ? 'Female' : 'Male')) !== 'Female'),
+    [filteredSuperstars]
+  );
+
+  const femaleSuperstars = useMemo(
+    () => filteredSuperstars.filter((s) => (s.gender || (s.division === "Women's" ? 'Female' : 'Male')) === 'Female'),
+    [filteredSuperstars]
+  );
 
   if (loading) {
     return (
@@ -779,9 +814,11 @@ export default function AdminDashboardPage() {
       {/* 2. DASHBOARD OVERVIEW */}
       {activeTab === 'overview' && stats && (
         <div className="mt-8 space-y-8">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { label: 'Total Superstars', val: stats.superstars, tab: 'superstars', icon: Users, color: 'text-red-400' },
+              { label: 'Total Superstars', val: stats.superstars, tab: 'superstars', division: 'split', icon: Users, color: 'text-red-400' },
+              { label: 'Male Superstars', val: stats.male_superstars ?? maleSuperstars.length, tab: 'superstars', division: 'Male', icon: Users, color: 'text-sky-400' },
+              { label: 'Female Superstars', val: stats.female_superstars ?? femaleSuperstars.length, tab: 'superstars', division: 'Female', icon: Users, color: 'text-pink-400' },
               { label: 'Total Rivalries', val: stats.rivalries, tab: 'rivalries', icon: Swords, color: 'text-amber-400' },
               { label: 'Total Events', val: stats.events, tab: 'events', icon: Calendar, color: 'text-red-400' },
               { label: 'Total Matches', val: stats.matches, tab: 'matches', icon: Award, color: 'text-amber-400' },
@@ -793,7 +830,10 @@ export default function AdminDashboardPage() {
                 <button
                   key={card.label}
                   type="button"
-                  onClick={() => setActiveTab(card.tab)}
+                  onClick={() => {
+                    if (card.division) setSuperstarDivisionView(card.division);
+                    setActiveTab(card.tab);
+                  }}
                   className="flex items-center justify-between rounded-2xl border border-zinc-800 bg-arena-charcoal/90 p-6 text-left transition hover:border-red-600/70 hover:shadow-crimson"
                 >
                   <div>
@@ -860,77 +900,76 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* 3. SUPERSTAR MANAGEMENT */}
+      {/* 3. SUPERSTAR MANAGEMENT (SEPARATE MALE & FEMALE DIVISIONS) */}
       {activeTab === 'superstars' && (
-        <div className="mt-6">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-arena text-3xl text-white">SUPERSTAR MANAGEMENT</h2>
-            <button
-              type="button"
-              onClick={() => openSuperstarModal()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-red-500"
-            >
-              <Plus className="h-4 w-4" /> Add Superstar
-            </button>
+        <div className="mt-6 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="font-arena text-3xl text-white">SUPERSTAR MANAGEMENT</h2>
+              <p className="text-xs text-zinc-400">
+                Male and Female rosters are managed separately with dedicated division folders.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative">
+                <input
+                  type="search"
+                  value={superstarSearch}
+                  onChange={(e) => setSuperstarSearch(e.target.value)}
+                  placeholder="Filter superstars..."
+                  aria-label="Filter superstars in admin"
+                  className="rounded-xl border border-zinc-700 bg-arena-black py-2 pl-8 pr-3 text-xs text-white placeholder-zinc-500 focus:border-red-600 focus:outline-none"
+                />
+                <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-zinc-500" />
+              </div>
+              {[
+                { id: 'split', label: 'Separate Both', count: filteredSuperstars.length },
+                { id: 'Male', label: 'Male Division', count: maleSuperstars.length },
+                { id: 'Female', label: 'Female Division', count: femaleSuperstars.length },
+              ].map((view) => {
+                const active = superstarDivisionView === view.id;
+                return (
+                  <button
+                    key={view.id}
+                    type="button"
+                    onClick={() => setSuperstarDivisionView(view.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold uppercase tracking-wider transition ${
+                      active
+                        ? view.id === 'Female'
+                          ? 'border-pink-500/80 bg-pink-600/25 text-pink-200'
+                          : view.id === 'Male'
+                            ? 'border-sky-500/80 bg-sky-600/25 text-sky-200'
+                            : 'border-red-600 bg-red-600 text-white'
+                        : 'border-zinc-700 bg-arena-charcoal text-zinc-400 hover:border-zinc-500 hover:text-white'
+                    }`}
+                  >
+                    <span>{view.label}</span>
+                    <span className="rounded-full bg-black/35 px-1.5 py-0.5 text-[10px]">
+                      {view.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-arena-charcoal/85">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-zinc-800 bg-arena-obsidian text-[11px] uppercase tracking-widest text-zinc-400">
-                <tr>
-                  <th className="px-4 py-3">Wrestler</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Featured</th>
-                  <th className="px-4 py-3">Titles</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-zinc-800">
-                {superstars.map((s) => (
-                  <tr key={s.id}>
-                    <td className="px-4 py-3 font-semibold text-white">
-                      <Link to={`/superstars/${s.slug}`} className="inline-flex items-center gap-1 hover:text-amber-300">
-                        {s.name} <ExternalLink className="h-3 w-3 text-zinc-500" />
-                      </Link>
-                      <p className="text-xs text-zinc-500">{s.full_name} &bull; {s.finisher}</p>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex flex-wrap gap-1">
-                        <Badge variant={s.status === 'Active' ? 'face' : 'gold'}>{s.status}</Badge>
-                        {s.verification_status === 'pending_verification' && (
-                          <Badge variant="retired">Pending</Badge>
-                        )}
-                        {s.is_published === false && (
-                          <Badge variant="crimson">Hidden</Badge>
-                        )}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-xs">
-                      {s.featured ? <span className="text-amber-300 font-bold">Yes</span> : 'No'}
-                    </td>
-                    <td className="px-4 py-3 text-amber-400 font-semibold">{s.total_reigns}</td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="inline-flex gap-2">
-                        <button
-                          type="button"
-                          onClick={() => openSuperstarModal(s)}
-                          className="rounded-lg border border-zinc-700 p-1.5 text-zinc-300 hover:border-amber-400 hover:text-amber-300"
-                        >
-                          <Edit3 className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDelete(`/superstars/${s.id}`, s.name)}
-                          className="rounded-lg border border-zinc-700 p-1.5 text-zinc-300 hover:border-red-500 hover:text-red-400"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+
+          {(superstarDivisionView === 'split' || superstarDivisionView === 'Male') && (
+            <MaleSuperstarsSection
+              superstars={maleSuperstars}
+              onAdd={(div) => openSuperstarModal(null, div)}
+              onEdit={openSuperstarModal}
+              onDelete={handleDelete}
+            />
+          )}
+
+          {(superstarDivisionView === 'split' || superstarDivisionView === 'Female') && (
+            <FemaleSuperstarsSection
+              superstars={femaleSuperstars}
+              onAdd={(div) => openSuperstarModal(null, div)}
+              onEdit={openSuperstarModal}
+              onDelete={handleDelete}
+            />
+          )}
         </div>
       )}
 

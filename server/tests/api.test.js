@@ -76,12 +76,38 @@ test('SEO & SECURITY: /sitemap.xml, /robots.txt, and Helmet security headers res
 });
 
 test('SUPERSTARS public endpoints return complete verified PostgreSQL roster & cartoon portraits', async () => {
-  const list = await apiFetch('/superstars?page=1&limit=25');
+  const defaultPage = await apiFetch('/superstars?page=1&limit=12');
+  assert.equal(defaultPage.status, 200);
+  assert.ok(defaultPage.body.counts);
+  assert.ok(defaultPage.body.counts.male >= 52);
+  assert.ok(defaultPage.body.counts.female >= 9);
+  assert.ok(defaultPage.body.data.some((s) => s.gender === 'Male'), 'Default page should include Male superstars');
+  assert.ok(defaultPage.body.data.some((s) => s.gender === 'Female'), 'Default page should mix in Female superstars');
+
+  const list = await apiFetch('/superstars?page=1&limit=100');
   assert.equal(list.status, 200);
-  assert.ok(list.body.data.length >= 18);
-  assert.ok(list.body.pagination.total >= 18);
+  assert.ok(list.body.data.length >= 61);
+  assert.ok(list.body.pagination.total >= 61);
   assert.equal(list.body.data.some((s) => s.verification_status !== 'verified'), false);
   assert.equal(list.body.data.some((s) => !s.image_url), false);
+
+  const femaleList = await apiFetch('/superstars?gender=Female&limit=20');
+  assert.equal(femaleList.status, 200);
+  assert.ok(femaleList.body.data.length >= 9);
+  assert.equal(femaleList.body.data.some((s) => s.gender !== 'Female'), false);
+  assert.equal(
+    femaleList.body.data.some((s) => !s.image_url.startsWith('/images/wrestlers/female/')),
+    false
+  );
+
+  const maleList = await apiFetch('/superstars?gender=Male&limit=60');
+  assert.equal(maleList.status, 200);
+  assert.ok(maleList.body.data.length >= 52);
+  assert.equal(maleList.body.data.some((s) => s.gender !== 'Male'), false);
+  assert.equal(
+    maleList.body.data.some((s) => !s.image_url.startsWith('/images/wrestlers/male/')),
+    false
+  );
 
   const featured = await apiFetch('/superstars/featured');
   assert.equal(featured.status, 200);
@@ -91,9 +117,19 @@ test('SUPERSTARS public endpoints return complete verified PostgreSQL roster & c
   assert.equal(detail.status, 200);
   assert.equal(detail.body.data.name, 'Stone Cold Steve Austin');
   assert.ok(detail.body.data.source_references);
-  assert.equal(detail.body.data.image_url, '/images/wrestlers/stone-cold-steve-austin.jpg');
+  assert.equal(detail.body.data.image_url, '/images/wrestlers/male/stone-cold-steve-austin.jpg');
 
-  for (const slug of ['ric-flair', 'kurt-angle', 'chris-jericho', 'edge', 'elena-valkyrie-vasquez']) {
+  for (const slug of [
+    'ric-flair',
+    'kurt-angle',
+    'chris-jericho',
+    'edge',
+    'elena-valkyrie-vasquez',
+    'john-cena',
+    'roman-reigns',
+    'charlotte-flair',
+    'rhea-ripley',
+  ]) {
     const profileRes = await apiFetch(`/superstars/${slug}`);
     assert.equal(profileRes.status, 200, `Expected 200 for ${slug}`);
     assert.ok(profileRes.body.data.early_career, `Missing early_career for ${slug}`);
@@ -101,6 +137,7 @@ test('SUPERSTARS public endpoints return complete verified PostgreSQL roster & c
     assert.ok(profileRes.body.data.career_highlights, `Missing career_highlights for ${slug}`);
     assert.ok(profileRes.body.data.source_references, `Missing source_references for ${slug}`);
     assert.ok(profileRes.body.data.image_url, `Missing image_url for ${slug}`);
+    assert.ok(['Male', 'Female'].includes(profileRes.body.data.gender), `Missing gender for ${slug}`);
   }
 
   const rivs = await apiFetch('/superstars/stone-cold-steve-austin/rivalries');
@@ -311,6 +348,8 @@ test('ADMIN auth guards, login, protected CRUD across all 9 entities, and logout
   });
   assert.equal(statsRes.status, 200);
   assert.equal(typeof statsRes.body.data.superstars, 'number');
+  assert.ok(statsRes.body.data.male_superstars >= 52);
+  assert.ok(statsRes.body.data.female_superstars >= 9);
   assert.equal(typeof statsRes.body.data.media, 'number');
   assert.equal(typeof statsRes.body.data.stories, 'number');
 

@@ -14,6 +14,10 @@ const createSuperstarValidation = [
     .optional()
     .isIn(['Active', 'Legend', 'Hall of Fame', 'Retired'])
     .withMessage('Invalid superstar status.'),
+  body('gender')
+    .optional()
+    .isIn(['Male', 'Female'])
+    .withMessage('Gender must be Male or Female.'),
   body('weight_lbs')
     .optional()
     .isInt({ min: 90, max: 650 })
@@ -34,6 +38,7 @@ const updateSuperstarValidation = [
   body('bio').optional().trim().isLength({ min: 10 }).withMessage('Bio must be at least 10 characters.'),
   body('alignment').optional().isIn(['Face', 'Heel', 'Tweener']).withMessage('Invalid alignment.'),
   body('status').optional().isIn(['Active', 'Legend', 'Hall of Fame', 'Retired']).withMessage('Invalid status.'),
+  body('gender').optional().isIn(['Male', 'Female']).withMessage('Gender must be Male or Female.'),
   ...archiveMetadataValidation,
 ];
 

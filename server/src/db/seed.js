@@ -103,7 +103,7 @@ async function seedDatabase() {
         draws: 14,
         accent_color: '#DC2626',
         archetype: 'brawler',
-        image_url: '/images/wrestlers/stone-cold-steve-austin.svg',
+        image_url: '/images/wrestlers/male/stone-cold-steve-austin.jpg',
         featured: true,
       },
       {
@@ -128,7 +128,7 @@ async function seedDatabase() {
         draws: 11,
         accent_color: '#D4AF37',
         archetype: 'showman',
-        image_url: '/images/wrestlers/the-rock.svg',
+        image_url: '/images/wrestlers/male/the-rock.jpg',
         featured: true,
       },
       {
@@ -153,7 +153,7 @@ async function seedDatabase() {
         draws: 12,
         accent_color: '#7C3AED',
         archetype: 'powerhouse',
-        image_url: '/images/wrestlers/the-undertaker.svg',
+        image_url: '/images/wrestlers/male/the-undertaker.jpg',
         featured: true,
       },
       {
@@ -178,7 +178,7 @@ async function seedDatabase() {
         draws: 9,
         accent_color: '#EF4444',
         archetype: 'powerhouse',
-        image_url: '/images/wrestlers/kane.svg',
+        image_url: '/images/wrestlers/male/kane.jpg',
         featured: true,
       },
       {
@@ -203,7 +203,7 @@ async function seedDatabase() {
         draws: 15,
         accent_color: '#F59E0B',
         archetype: 'highflyer',
-        image_url: '/images/wrestlers/shawn-michaels.svg',
+        image_url: '/images/wrestlers/male/shawn-michaels.jpg',
         featured: true,
       },
       {
@@ -228,7 +228,7 @@ async function seedDatabase() {
         draws: 21,
         accent_color: '#EC4899',
         archetype: 'technician',
-        image_url: '/images/wrestlers/bret-hart.svg',
+        image_url: '/images/wrestlers/male/bret-hart.svg',
         featured: true,
       },
       {
@@ -253,7 +253,7 @@ async function seedDatabase() {
         draws: 13,
         accent_color: '#D4AF37',
         archetype: 'brawler',
-        image_url: '/images/wrestlers/triple-h.svg',
+        image_url: '/images/wrestlers/male/triple-h.svg',
         featured: true,
       },
       {
@@ -278,7 +278,7 @@ async function seedDatabase() {
         draws: 8,
         accent_color: '#B91C1C',
         archetype: 'hardcore',
-        image_url: '/images/wrestlers/mick-foley.svg',
+        image_url: '/images/wrestlers/male/mick-foley.svg',
         featured: true,
       },
       {

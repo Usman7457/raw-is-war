@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { query, withTransaction } = require('../config/database');
 const { parsePagination, buildPaginationMeta } = require('../utils/pagination');
-const { uploadsDir } = require('../middleware/upload');
+const { uploadsDir, resolveUploadSubdir } = require('../middleware/upload');
 
 async function getMediaRecords(queryParams) {
   const { page, limit, offset } = parsePagination(queryParams, 20, 100);
@@ -57,7 +57,27 @@ async function createMediaRecord(payload, file, userId) {
   const resolvedMime = file ? file.mimetype : 'image/svg+xml';
   const resolvedType =
     media_type || (resolvedMime.startsWith('audio/') ? 'audio' : 'image');
-  const resolvedUrl = file ? `/uploads/${file.filename}` : public_url.trim();
+
+  let relativeFileName = null;
+  if (file) {
+    let finalPath = file.path;
+    const expectedSubdir = resolveUploadSubdir(payload);
+    if (expectedSubdir) {
+      const targetDir = path.join(uploadsDir, expectedSubdir);
+      const currentDir = path.dirname(file.path);
+      if (path.resolve(currentDir) !== path.resolve(targetDir)) {
+        if (!fs.existsSync(targetDir)) {
+          fs.mkdirSync(targetDir, { recursive: true });
+        }
+        const movedPath = path.join(targetDir, path.basename(file.path));
+        fs.renameSync(file.path, movedPath);
+        finalPath = movedPath;
+      }
+    }
+    relativeFileName = path.relative(uploadsDir, finalPath).replace(/\\/g, '/');
+  }
+
+  const resolvedUrl = file ? `/uploads/${relativeFileName}` : public_url.trim();
 
   if (!resolvedUrl) {
     const err = new Error('Either an uploaded file or a valid public_url is required.');
@@ -76,7 +96,7 @@ async function createMediaRecord(payload, file, userId) {
       resolvedType,
       entity_type,
       entity_id ? Number(entity_id) : null,
-      file ? file.filename : null,
+      relativeFileName,
       resolvedMime,
       file ? file.size : 0,
       resolvedUrl,
@@ -120,8 +140,10 @@ async function deleteMediaRecord(id) {
     const removed = rows[0];
 
     if (removed.file_name) {
-      const targetPath = path.join(uploadsDir, path.basename(removed.file_name));
-      if (fs.existsSync(targetPath)) {
+      const cleanRel = String(removed.file_name).replace(/^\/+/, '');
+      const targetPath = path.resolve(uploadsDir, cleanRel);
+      const rootPrefix = `${path.resolve(uploadsDir)}${path.sep}`;
+      if (targetPath.startsWith(rootPrefix) && fs.existsSync(targetPath)) {
         fs.unlinkSync(targetPath);
       }
     }

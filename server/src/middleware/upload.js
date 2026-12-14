@@ -4,8 +4,21 @@ const crypto = require('crypto');
 const multer = require('multer');
 
 const uploadsDir = path.join(__dirname, '..', '..', 'uploads');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
+const maleUploadsDir = path.join(uploadsDir, 'male');
+const femaleUploadsDir = path.join(uploadsDir, 'female');
+for (const dir of [uploadsDir, maleUploadsDir, femaleUploadsDir]) {
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+}
+
+function resolveUploadSubdir(body = {}) {
+  const gender = String(body.gender || '').trim().toLowerCase();
+  const entityType = String(body.entity_type || '').trim().toLowerCase();
+  if (gender === 'female') return 'female';
+  if (gender === 'male') return 'male';
+  if (entityType === 'superstar') return 'male';
+  return '';
 }
 
 const ALLOWED_EXTENSIONS = new Set([
@@ -32,7 +45,14 @@ const ALLOWED_MIMES = new Set([
 ]);
 
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadsDir),
+  destination: (req, file, cb) => {
+    const subdir = resolveUploadSubdir(req.body);
+    const dest = subdir ? path.join(uploadsDir, subdir) : uploadsDir;
+    if (!fs.existsSync(dest)) {
+      fs.mkdirSync(dest, { recursive: true });
+    }
+    cb(null, dest);
+  },
   filename: (req, file, cb) => {
     const ext = path.extname(file.originalname || '').toLowerCase();
     const safeExt = ALLOWED_EXTENSIONS.has(ext) ? ext : '';
@@ -115,4 +135,5 @@ module.exports = {
   uploadSingleMedia: upload.single('file'),
   verifyUploadedFile,
   uploadsDir,
+  resolveUploadSubdir,
 };
